@@ -615,3 +615,19 @@ html.hv-intro:has(#hv-intro) .contact-fab{visibility:hidden}
 .xt-view.is-gliding{scroll-snap-type:none;scroll-behavior:auto}
 .xt-photo,.xt-q{will-change:transform}
 @media (prefers-reduced-motion:reduce){.xt-photo,.xt-q{transform:none!important;opacity:1!important;will-change:auto}}
+
+/* closing panel (15 Dec): it sits on the beige of the page, so beige shows behind its rounded corners,
+   with a slim beige gap before the footer */
+main>section.cta-x{--cta-gap:clamp(12px,1.4vw,20px);border-radius:0!important;background:var(--x-sand)!important;padding-bottom:var(--cta-gap)}
+main>section.cta-x>:is(.drift,.shade){inset:0 0 var(--cta-gap) 0;border-radius:clamp(24px,2.6vw,36px);overflow:hidden}
+/* footer heading links: at least 24px tall to tap (WCAG 2.5.8) */
+.foot-h a{display:inline-flex;align-items:center;min-height:24px}
+/* where a dark section with a skyline sits above the panel, its top corners show that skyline colour, not beige */
+main>.x-teal.has-sky+section.cta-x{background:linear-gradient(#0f4a42 50%,var(--x-sand) 50%)!important}
+main>.x-night.has-sky+section.cta-x{background:linear-gradient(#16594f 50%,var(--x-sand) 50%)!important}
+html[data-theme=dark] main>.x-night.has-sky+section.cta-x{background:linear-gradient(#0a3a33 50%,var(--x-sand) 50%)!important}
+/* contact hero (16 Dec): photos a touch smaller and everything nudged up, so more of it fits on a laptop screen */
+@media (min-width:861px){
+  .xc3{padding-top:clamp(112px,9vw,136px)!important}
+  .xc3 .xc-opts{max-width:920px;margin-top:40px}
+}

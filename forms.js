@@ -124,7 +124,8 @@
   /* confirm before sending */
   var dlg = $('#confirm'), lastFocus;
   function openConfirm() {
-    lastFocus = document.activeElement;
+    /* back to the Submit button when the dialog closes (Safari does not focus a clicked button) */
+    lastFocus = form.querySelector('[type=submit]') || document.activeElement;
     dlg.hidden = false; requestAnimationFrame(function () { dlg.classList.add('open'); });
     document.body.style.overflow = 'hidden';
     $('[data-yes]', dlg).focus();

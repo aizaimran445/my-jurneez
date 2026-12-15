@@ -15,6 +15,7 @@
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @keyframes mjOut{to{opacity:0;transform:scale(.97);filter:blur(2px)}}
 @keyframes mjIn{from{opacity:0;transform:translateY(28px)}}
+.min-h-\[24px\]{min-height:24px}
 </style>
 <script>
 try{var r=document.referrer;if(!(r&&new URL(r).origin===location.origin))document.documentElement.classList.add("hv-arrive")}catch(e){}
@@ -5468,7 +5469,7 @@ window.MJ_IMAGES = {
   MJ.ui = MJ.ui || {};
   MJ.actions = MJ.actions || {};
 
-  var LINK = 'text-[#C9DDD8] hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start';
+  var LINK = 'inline-flex items-center min-h-[24px] text-[#C9DDD8] hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start';
 
   /** A titled list of footer links: { label, page } opens a page, { label, action } runs an action. */
   function column(title, links) {

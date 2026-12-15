@@ -90,7 +90,7 @@
     }).join('');
   }
   var inServices = services.some(function (s) { return s[0] === page; });
-  var brand = '<img class="full on-light" src="/assets/logo-light.png" alt="MyJurneez home" width="837" height="200"><img class="full on-dark" src="/assets/logo-dark.png" alt="" width="837" height="200">';
+  var brand = '<img class="full on-light" src="/assets/logo-light.png" alt="MyJurneez home" width="837" height="200"><img class="full on-dark" src="/assets/logo-dark.png" alt="MyJurneez home" width="837" height="200">';
 
   var header =
     '<a class="skip" href="#main">Skip to content</a>' +
@@ -104,7 +104,7 @@
       '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">' + MJ.icon('menu') + '</button></div>' +
     '</div></div></header>' +
     '<div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Menu">' +
-      '<div class="sheet-top"><a class="brand" href="' + home + '"><img class="full on-light" src="/assets/logo-light.png" alt="MyJurneez home" width="837" height="200"><img class="full on-dark" src="/assets/logo-dark.png" alt="" width="837" height="200"></a><button class="icon-btn" type="button" data-close aria-label="Close menu">' + MJ.icon('close') + '</button></div>' +
+      '<div class="sheet-top"><a class="brand" href="' + home + '"><img class="full on-light" src="/assets/logo-light.png" alt="MyJurneez home" width="837" height="200"><img class="full on-dark" src="/assets/logo-dark.png" alt="MyJurneez home" width="837" height="200"></a><button class="icon-btn" type="button" data-close aria-label="Close menu">' + MJ.icon('close') + '</button></div>' +
       '<nav class="sh-nav" aria-label="Site">' +
         '<details class="sh-dd"' + (inServices ? ' open' : '') + '><summary class="sh-l' + (inServices ? ' current' : '') + '">Our services' + MJ.icon('chev') + '</summary><div class="sh-sub">' + popItems(services) + '</div></details>' +
         '<a class="sh-l" href="/about"' + cur('about') + '>About us</a>' +
