@@ -769,3 +769,61 @@ main>section.cta-x>:is(.drift,.shade){inset:clamp(24px,3vw,40px) 0 var(--cta-gap
   .xh.is-ready:not(.play) .xh-desc{opacity:0;transform:translateY(24px)}
 }
 @media (min-width:600px){.xh-desc{width:224px;max-width:none}}
+/* business development, pinned (16 Dec): the heading, the four titles and one drawing stay on screen together;
+   the drawings sit on top of one another and swap as whole states, with a small spring */
+@media (min-width:900px) and (min-height:600px){
+  #advisory.xs-pinned{height:calc(100vh + var(--xs-run,0px));padding-block:0!important}
+  #advisory.xs-pinned>.wrap{position:sticky;top:0;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:32px}
+  #advisory.xs-pinned .xs[data-layout=e]{margin-top:clamp(24px,4vh,40px);align-items:center}
+  #advisory.xs-pinned .xs-index{position:static}
+  #advisory.xs-pinned .xs-index li{padding-block:clamp(12px,2.2vh,20px)}
+  #advisory.xs-pinned .xs-list{display:grid;gap:0}
+  #advisory.xs-pinned .xs-step{grid-area:1/1;min-width:0}
+  #advisory.xs-pinned .xs-art{min-height:0}
+  #advisory.xs-pinned .xs-art .k{max-height:min(52vh,440px)}
+  #advisory.xs-pinned .xs-step:not(.is-cur) .xs-art{opacity:0;visibility:hidden;transform:translateY(28px) scale(.97)}
+  #advisory.xs-pinned .xs-step.is-cur .xs-art{opacity:1;visibility:visible;transform:none}
+}
+@media (min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+  #advisory.xs-pinned .xs-art{transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+  #advisory.xs-pinned .xs-step.is-cur .xs-art{transition:opacity .5s ease .15s,transform .75s cubic-bezier(.34,1.5,.64,1) .15s,visibility 0s}
+}
+/* rental management hub, round 3 (16 Dec): heading centred over the centred drawing, a step smaller all round, quieter pattern */
+.xh-top{justify-content:center;text-align:center}
+.xh-top .x-head{margin-inline:auto}
+.xh-top .x-head .x-lead{margin-inline:auto}
+.x-sec:has([data-hub]) .xh-top .x-h{font-size:clamp(32px,3vw,44px);line-height:1.1}
+.x-sec:has([data-hub]) .xh-top .x-lead{font-size:17px;margin-top:12px}
+main>.x-sec:has([data-hub]){padding-block:clamp(64px,6vw,88px)}
+.x-sec:has([data-hub]) .xh{margin-top:24px}
+.x-sec:has([data-hub]) .xh-row{margin-top:36px}
+.x-sec:has([data-hub]) .xh-dev{height:312px}
+.x-sec:has([data-hub]) .xh-more{margin-top:20px}
+.x-sec.x-pat:has([data-hub])::before{opacity:.1}
+@media (min-width:900px) and (min-height:600px){
+  #advisory.xs-pinned>.wrap{padding-top:92px;padding-bottom:20px}
+  #advisory.xs-pinned .x-h{font-size:clamp(32px,min(3vw,6.2vh),46px)}
+  #advisory.xs-pinned .xs[data-layout=e]{margin-top:clamp(16px,3vh,32px)}
+  #advisory.xs-pinned .xs-index li{padding-block:clamp(10px,1.7vh,18px)}
+  #advisory.xs-pinned .xs-art .k{max-height:min(50vh,460px);max-width:600px}
+  #advisory.xs-pinned .wrap>:last-child:not(.xs){margin-top:clamp(16px,3vh,32px)!important}
+}
+/* desktop fit, QA of 17 Dec: sections that ran past one laptop screen */
+@media (min-width:1100px){
+  /* service pages, "What we do": the heading on one line, the six pillars a little tighter */
+  .x-sec:has(> .wrap > .sv-pillars) > .wrap > .x-head{max-width:none}
+  .sv-pillars{margin-top:36px;row-gap:32px}
+  .sv-pillars>li{gap:8px;padding-top:20px}
+  .sv-pillars>li>svg{width:40px;height:40px}
+}
+@media (min-width:861px){
+  /* contact: the two photos give up height on short screens only, so both cards end on screen */
+  .xc3{padding-top:104px!important}
+  .xc3 .xc-opts{margin-top:32px}
+  .xc3 .xc-opt .x-arch{aspect-ratio:auto;height:clamp(220px,calc(100vh - 490px),346px)}
+}
+/* Arabic sets the four steps on taller lines: on short laptop screens give the drawing a little less height so it all still fits */
+@media (min-width:900px) and (min-height:600px) and (max-height:800px){
+  html[dir=rtl] #advisory.xs-pinned .xs-art .k{max-height:46vh}
+  html[dir=rtl] #advisory.xs-pinned .xs-index li{padding-block:clamp(8px,1.4vh,14px)}
+}

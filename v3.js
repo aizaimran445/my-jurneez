@@ -57,7 +57,7 @@
     });
     box.insertBefore(idx, box.firstChild);
     function story() {
-      if (lay() !== 'e') return;
+      if (lay() !== 'e' || box.closest('.xs-pinned')) return;
       var mid = innerHeight / 2, best = 0, d = 1e9;
       steps.forEach(function (s, i) { var r = s.getBoundingClientRect(), c = Math.abs(r.top + r.height / 2 - mid); if (c < d) { d = c; best = i; } });
       [].forEach.call(idx.children, function (li, i) { li.classList.toggle('is-on', i === best); });
@@ -184,3 +184,52 @@ document.querySelectorAll('[data-hub]').forEach(function (hub) {
   }, { threshold: 0.3 });
   io.observe(hub);
 });
+
+/* business development (16 Dec): on laptops the section holds still, heading and all, while the page
+   scroll steps through the four; each drawing swaps in as one whole state, never part of two at once */
+(function () {
+  var sec = document.getElementById('advisory');
+  var box = sec && sec.querySelector('[data-steps]');
+  var idx = box && box.querySelector('.xs-index');
+  if (!idx) return;
+  var steps = [].slice.call(box.querySelectorAll('.xs-step')), lis = [].slice.call(idx.children);
+  var n = steps.length, mq = matchMedia('(min-width:900px) and (min-height:600px)');
+  var PER = .6; /* scroll for each step, as a share of the screen height */
+  var cur = -1, raf = 0;
+  function run() { return innerHeight * PER * (n - 1); }
+  function set(i) {
+    if (i === cur) return;
+    cur = i;
+    lis.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+    steps.forEach(function (s, k) {
+      s.classList.toggle('is-cur', k === i);
+      if (k === i && s.classList.contains('anim')) { s.classList.remove('play'); void s.offsetWidth; s.classList.add('play'); }
+    });
+  }
+  function tick() {
+    raf = 0;
+    var on = mq.matches && box.dataset.layout === 'e';
+    sec.classList.toggle('xs-pinned', on);
+    if (!on) {
+      sec.style.removeProperty('--xs-run');
+      steps.forEach(function (s) { s.classList.remove('is-cur'); });
+      cur = -1;
+      return;
+    }
+    sec.style.setProperty('--xs-run', run() + 'px');
+    var p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / run()));
+    set(Math.min(n - 1, Math.floor(p * n)));
+  }
+  /* a click on a title scrolls to the point where that step is shown */
+  idx.addEventListener('click', function (e) {
+    if (!sec.classList.contains('xs-pinned')) return;
+    var li = e.target.closest('li'); if (!li) return;
+    e.stopPropagation();
+    var k = lis.indexOf(li);
+    var top = sec.getBoundingClientRect().top + scrollY + run() * k / (n - 1) + 2;
+    scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, true);
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', tick);
+  tick();
+})();
