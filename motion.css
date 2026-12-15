@@ -1,0 +1,188 @@
+/* ===== Motion and contrast layer: the live Vercel site's transitions, on the design system ===== */
+:root{--hv-p:0;--hv-ease:cubic-bezier(.2,.8,.2,1);--hvx:0s}
+html.hv-intro{--hvx:1.5s}
+
+/* ---- Header: floating glass, tucks away reading down, returns on the way up ---- */
+.hdr{transition:transform .55s var(--hv-ease)}
+html.hv-hide:not(.hv-menu) .hdr{transform:translateY(-130%)}
+.bar{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border-color:rgba(20,25,27,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 34px -18px rgba(20,25,27,.35)}
+.navlink{position:relative}
+.navlink::before{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--hv-ease)}
+.navlink:hover::before{transform:scaleX(1)}
+.navlink.current::before,.navlink[aria-current=page]::before{display:none}
+html.hv-intro .hdr .bar{animation:hvDown 1s var(--hv-ease) calc(var(--hvx) + .7s) both}
+@keyframes hvDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* ---- Buttons: depth, a light sheen that passes on hover, a soft teal glow ---- */
+.btn-primary,.btn-light,.fab{position:relative;overflow:hidden;isolation:isolate;transition:transform .45s var(--hv-ease),box-shadow .45s var(--hv-ease),background-color .3s}
+.btn-primary{background:linear-gradient(180deg,#1a8f80 0%,var(--t500) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 28px -14px rgba(22,124,111,.85)}
+.btn-primary:hover{background:linear-gradient(180deg,var(--t500) 0%,var(--t700) 100%);transform:translateY(-2px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 40px -14px rgba(22,124,111,.95),0 0 0 6px rgba(22,124,111,.15)}
+.btn-primary:active{background:var(--t900);transform:none}
+.btn-light:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.14)}
+.fab{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 32px -12px rgba(11,54,48,.7)}
+.fab:hover{transform:translateY(-2px)}
+.btn-primary::after,.btn-light::after,.fab::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%)}
+.btn-light::after{background:linear-gradient(105deg,transparent 30%,rgba(22,124,111,.16) 50%,transparent 70%)}
+.btn-primary:hover::after,.btn-light:hover::after,.fab:hover::after{transform:translateX(120%);transition:transform .9s var(--hv-ease)}
+.btn-secondary,.btn-tertiary{transition:transform .45s var(--hv-ease),background-color .3s,color .3s}
+.btn-secondary:hover{transform:translateY(-2px)}
+.input{transition:border-color .3s,box-shadow .3s}
+.input:focus{box-shadow:0 0 0 1px var(--t500),0 0 0 5px rgba(22,124,111,.14)}
+
+/* ---- Icons are never boxed unless they are buttons ---- */
+.ic-tile{width:auto!important;height:auto!important;background:none!important;border-radius:0;color:var(--t500);display:inline-flex}
+.ic-tile svg{width:28px;height:28px}
+.ic-tile.gold{color:var(--gd700)}.ic-tile.orchid{color:var(--o500)}
+:is(.bg-dark,.bg-orchid,.bg-ink,.on-dark) .ic-tile{color:var(--t300)}
+:is(.bg-dark,.bg-orchid,.bg-ink,.on-dark) .ic-tile.gold{color:var(--gd300)}
+:is(.bg-dark,.bg-orchid,.bg-ink,.on-dark) .ic-tile.orchid{color:var(--o300)}
+
+/* ---- Section colours: every band distinct, all from the palette ---- */
+main>section{position:relative;z-index:1;background:#fff}
+.bg-orchid{background:var(--o900)!important;color:#fff}
+.bg-teal{background:var(--t700)!important;color:#fff}
+.bg-cream{background:var(--gd50)!important}
+:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) .muted,:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) .lead{color:rgba(255,255,255,.82)}
+:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) .eyebrow{color:var(--gd100)}
+:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) .eyebrow::before{background:var(--gd300)}
+:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) .sample{color:rgba(255,255,255,.72)}
+:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) .sample::before{background:var(--gd300)}
+:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) .note{color:rgba(255,255,255,.7)}
+:is(.bg-dark,.bg-orchid,.bg-teal,.bg-ink) a.tlink{color:var(--t100)}
+.foot{position:relative;z-index:1}
+.sec-big{padding-block:80px}
+@media (min-width:840px){.sec-big{padding-block:112px}}
+@media (min-width:1200px){.sec-big{padding-block:136px}}
+.sec-big .sec-head{max-width:820px;margin-bottom:48px}
+@media (min-width:1200px){.sec-big .sec-head{margin-bottom:72px}}
+.sec-head .lead{margin-top:4px}
+a.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--t700);transition:gap .4s var(--hv-ease)}
+a.tlink svg{width:20px;height:20px}
+a.tlink:hover{gap:12px;text-decoration:underline;text-underline-offset:4px}
+
+/* ---- Pinned hero: it stays put and the page slides over it with rounded shoulders ---- */
+.pin{position:sticky;top:0;z-index:0}
+.pin .pin-fx{transform:translateY(calc(var(--hv-p) * -70px));opacity:calc(1 - var(--hv-p) * 1.5)}
+.pin .pin-media{transform:scale(calc(1 - var(--hv-p) * .08));transform-origin:50% 30%}
+main>.pin+section{border-radius:32px 32px 0 0;box-shadow:0 -30px 60px -24px rgba(11,54,48,.35)}
+html.hv-past .pin{visibility:hidden}
+@media (max-width:1199px),(max-height:620px){.pin{position:relative}.pin .pin-fx,.pin .pin-media{transform:none;opacity:1}html.hv-past .pin{visibility:visible}}
+
+/* ---- Hero entrance: words rise out of a mask, the frame opens, the film settles ---- */
+.hv-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .12em;margin:0 -.04em -.12em}
+.hv-w>span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .hv-w>span{animation:hvRise 1.1s var(--hv-ease) both;animation-delay:calc(.12s + var(--i) * .075s + var(--hvx))}
+  .hv-in{animation:hvIn 1s var(--hv-ease) both;animation-delay:calc(var(--d,.5s) + var(--hvx))}
+  .hv-frame{animation:hvFrame 2s cubic-bezier(.7,0,.15,1) var(--hvx) both}
+  .hv-frame>video,.hv-frame>img{animation:hvSettle 2.8s cubic-bezier(.2,.8,.2,1) var(--hvx) both}
+}
+@keyframes hvRise{from{transform:translateY(108%) rotate(2deg)}to{transform:none}}
+@keyframes hvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hvFrame{from{clip-path:inset(10% 8% 10% 8% round 28px)}to{clip-path:inset(0 0 0 0 round 24px)}}
+@keyframes hvSettle{from{transform:scale(1.22)}to{transform:scale(1.04)}}
+
+/* ---- Brand intro: the name rises, a gold line draws, then the curtain lifts ---- */
+#hv-intro{display:none}
+html.hv-intro #hv-intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--t700);color:#fff;pointer-events:none;
+  animation:hvIntroOut 1.05s cubic-bezier(.76,0,.24,1) 1.45s forwards}
+.hv-intro-mark{display:flex;flex-direction:column;align-items:center;gap:16px;animation:hvIntroMark 1.05s cubic-bezier(.76,0,.24,1) 1.45s forwards}
+.hv-intro-word{display:flex;overflow:hidden;font-family:var(--fh);font-size:clamp(46px,7vw,104px);font-weight:700;letter-spacing:-.03em;line-height:1.08;padding:0 .04em .1em}
+.hv-intro-word span{display:inline-block;transform:translateY(112%);animation:hvRise .95s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.08s + var(--i) * .045s)}
+.hv-intro-mark svg{width:180px;height:14px;overflow:visible}
+.hv-intro-mark svg path{stroke:var(--gd300);stroke-width:1.5;fill:none;stroke-dasharray:240;stroke-dashoffset:240;animation:hvLine .9s cubic-bezier(.2,.8,.2,1) .55s forwards}
+.hv-intro-mark small{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gd300);opacity:0;animation:hvFadeIn .7s ease .8s forwards}
+@keyframes hvIntroOut{0%{transform:translateY(0);border-radius:0}100%{transform:translateY(-100%);border-radius:0 0 50% 50% / 0 0 14% 14%;visibility:hidden}}
+@keyframes hvIntroMark{to{transform:translateY(-30vh);opacity:0}}
+@keyframes hvFadeIn{to{opacity:1}}
+@keyframes hvLine{to{stroke-dashoffset:0}}
+
+/* ---- Reveals run from site.js (Web Animations); the old class reveal is off ---- */
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ---- Items without boxes: a hairline that draws in on top ---- */
+.item{position:relative;display:flex;flex-direction:column;gap:12px;padding-top:24px}
+.item::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:currentColor;opacity:.22;transform-origin:left}
+.item.gold::before{background:var(--gd500);opacity:1;height:2px}
+:is(.bg-dark,.bg-orchid,.bg-teal) .item.gold::before{background:var(--gd300)}
+.item h3{font-family:var(--fh);font-weight:600;font-size:22px;line-height:30px}
+.item p{color:inherit;opacity:.78}
+.bg-cream .item p,section:not([class*=bg-]) .item p{opacity:1;color:var(--g500)}
+
+/* ---- Photos: rounder, deeper, alive on hover, drift as they pass ---- */
+.zoom{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 40px 80px -50px rgba(20,25,27,.55)}
+.zoom>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--hv-ease)}
+.zoom:hover>img{transform:scale(1.05)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .drift>img{animation:hvDrift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .drift:hover>img{transform:none}
+}}
+@keyframes hvDrift{from{transform:scale(1.2) translateY(-5%)}to{transform:scale(1.06) translateY(5%)}}
+
+/* ---- Service panels: three tall photos that open on hover ---- */
+.hv-panels{display:flex;gap:14px;height:clamp(460px,62vh,600px)}
+.hv-panel{position:relative;flex:1 1 0;min-width:0;border-radius:28px;overflow:hidden;color:#fff;isolation:isolate;
+  box-shadow:0 40px 80px -50px rgba(20,25,27,.6);transition:flex-grow .9s cubic-bezier(.65,0,.15,1)}
+@media (hover:hover) and (min-width:860px){
+  .hv-panels:hover .hv-panel{flex-grow:.75}
+  .hv-panels .hv-panel:hover,.hv-panels .hv-panel:focus-visible{flex-grow:2.1}
+}
+.hv-panel:focus-visible{outline:3px solid var(--t500);outline-offset:4px}
+.hv-panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.1);transition:transform 1.6s var(--hv-ease)}
+.hv-panel:hover>img{transform:scale(1.01)}
+.hv-panel-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,54,48,.45) 0%,rgba(11,54,48,0) 30%,rgba(11,54,48,.2) 50%,rgba(11,54,48,.94) 100%)}
+.hv-panel-n{position:absolute;top:22px;left:28px;font-family:var(--fh);font-size:clamp(64px,6.4vw,104px);font-weight:700;letter-spacing:-.04em;line-height:1;
+  color:transparent;-webkit-text-stroke:1.2px var(--gd300);transition:color .7s var(--hv-ease)}
+.hv-panel:hover .hv-panel-n,.hv-panel:focus-visible .hv-panel-n{color:var(--gd300)}
+.hv-panel-tag{position:absolute;top:30px;right:24px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gd100)}
+.hv-panel-body{position:absolute;left:28px;right:28px;bottom:28px;display:flex;flex-direction:column;gap:12px}
+.hv-panel-name{font-family:var(--fh);font-size:clamp(24px,2.1vw,32px);font-weight:700;line-height:1.15;padding-bottom:14px;position:relative}
+.hv-panel-name::after{content:"";position:absolute;left:0;bottom:0;width:36px;height:1.5px;background:var(--gd300);transition:width .8s var(--hv-ease)}
+.hv-panel:hover .hv-panel-name::after,.hv-panel:focus-visible .hv-panel-name::after{width:100%}
+.hv-panel-lead{font-size:16px;line-height:24px;color:rgba(255,255,255,.9);max-width:400px}
+.hv-panel-go{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+.hv-panel-go svg{width:20px;height:20px;transition:transform .5s var(--hv-ease)}
+.hv-panel:hover .hv-panel-go svg{transform:translateX(4px)}
+@media (hover:hover) and (min-width:860px){
+  .hv-panel-lead,.hv-panel-go{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s var(--hv-ease)}
+  .hv-panel:hover :is(.hv-panel-lead,.hv-panel-go),.hv-panel:focus-visible :is(.hv-panel-lead,.hv-panel-go){opacity:1;transform:none;transition-delay:.25s}
+}
+@media (max-width:859px){.hv-panels{flex-direction:column;height:auto}.hv-panel{flex:none;height:300px}}
+
+@media (prefers-reduced-motion:reduce){
+  .hdr,.hv-panel,.hv-panel>img,.zoom>img{transition:none!important}
+}
+
+/* ===== Round 3 ===== */
+/* 1: header spans the whole page */
+.hdr{padding-top:0;margin-bottom:-68px}
+.hdr>.wrap{max-width:none;padding:0;margin:0}
+.bar{border-radius:0;border-width:0 0 1px;padding-inline:max(16px,calc((100vw - 1200px) / 2 + 8px));box-shadow:none}
+@media (max-width:1263px){.bar{padding-inline:clamp(16px,3vw,40px)}}
+html:not(.hv-hide) .hdr .bar{box-shadow:0 10px 30px -20px rgba(20,25,27,.35)}
+/* 12: service numbers solid gold */
+.hv-panel-n{color:var(--gd300);-webkit-text-stroke:0}
+/* ---- footer social links ---- */
+@media (min-width:1200px){.foot-grid{grid-template-columns:1.5fr repeat(4,1fr)!important}}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:#fff;transition:background .3s,border-color .3s,transform .4s var(--hv-ease)}
+.soc a:hover{background:#e8c57e;border-color:#e8c57e;color:var(--t900);transform:translateY(-2px)}
+.soc svg{width:18px;height:18px}
+
+/* ===== Round 5 (all pages) ===== */
+/* 1: logo sits nearer the left edge */
+.bar{padding-inline:clamp(12px,2.2vw,32px)}
+.brand{padding-inline:0}
+/* 7: footer colours as on the live site */
+.foot{background:#0b4f47!important;color:#fff}
+.foot :is(h4,.foot-h){color:#fff!important}
+.foot a,.foot-bottom,.foot .muted{color:#c9ddd8!important}
+.foot a:hover{color:#fff!important}
+.foot-bottom{border-top-color:rgba(255,255,255,.16)!important}
+.soc a{border-color:rgba(255,255,255,.24)}
+.soc a:hover{color:var(--t900)!important}
+/* 1: logo nudged in from the edge */
+.bar{padding-inline:clamp(20px,2.8vw,44px)}
+/* one button style across the site */
+.btn-big{min-height:56px;padding:0 30px;font-size:17px;border-radius:14px}

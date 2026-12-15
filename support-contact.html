@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var d=document.documentElement,q=location.search.match(/[?&]lang=(ar|en)/);if(q)localStorage.setItem("mj-lang",q[1]);if(localStorage.getItem("mj-lang")==="ar"){d.lang="ar";d.dir="rtl"}if(localStorage.getItem("mj-theme")==="dark")d.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us · MyJurneez</title>
+<meta name="description" content="Book a demo with MyJurneez. Tell us a little about your apartment and we call you within one working day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/inner.css"><link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/modes.css">
+<style>
+/* Contact: same layout and copy as the live site (myjurneez.vercel.app, Contact) */
+.ct{padding:clamp(100px,10vw,120px) 0 clamp(56px,6vw,80px);background:var(--gd50)}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media (min-width:1000px){.ct-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:start}}
+.ct-side{position:relative;overflow:hidden;border-radius:24px;min-height:520px;display:flex;align-items:flex-end;color:#fff;order:2}
+@media (min-width:1000px){.ct-side{order:0;position:sticky;top:96px;min-height:min(640px,calc(100vh - 120px))}}
+.ct-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ct-side::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(6,34,31,.94) 0%,rgba(6,34,31,.55) 55%,rgba(6,34,31,.15) 100%)}
+.ct-side-in{position:relative;z-index:2;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:28px}
+.ct-side h2{font-family:var(--fh);font-weight:700;font-size:clamp(30px,3vw,38px);line-height:1.12;letter-spacing:-.035em;max-width:440px;color:#fff}
+html[lang=ar] .ct-side h2{letter-spacing:0;line-height:1.35}
+.ct-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:22px}
+.ct-steps li{display:flex;gap:18px;align-items:flex-start}
+.ct-steps .n{width:40px;height:40px;border-radius:50%;background:#e8c57e;color:#1b1f1e;display:grid;place-items:center;font-weight:700;flex:none}
+.ct-steps b{display:block;font-size:19px;line-height:26px;color:#fff}
+.ct-steps span:not(.n){display:block;font-size:15px;line-height:22px;color:#c9ddd8}
+.ct-main{display:flex;flex-direction:column;gap:28px}
+.ct-main h1{font-family:var(--fh);font-weight:700;font-size:clamp(40px,4.6vw,58px);line-height:1.04;letter-spacing:-.04em}
+html[lang=ar] .ct-main h1{letter-spacing:0;line-height:1.25}
+.ct-sub{font-size:18px;line-height:28px;color:#5a605e;margin-top:12px}
+.ct-card{background:#fff;border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:var(--shadow-1)}
+.ct-form{display:flex;flex-direction:column;gap:22px}
+.ct-req{font-size:14px;line-height:20px;color:#5a605e}
+.ct-req i,.ct-f .star{color:var(--err);font-style:normal}
+.ct-two{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media (min-width:560px){.ct-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ct-f{display:flex;flex-direction:column;gap:8px}
+.ct-f label{font-size:15px;line-height:22px;font-weight:700}
+.ct-f .opt{font-weight:400;color:#5a605e}
+.ct-f .input{height:auto;min-height:48px;padding:12px 14px;border-radius:8px;border-color:#cfc6b8}
+.ct-f select.input{cursor:pointer}
+.ct-f textarea.input{resize:vertical;min-height:112px}
+.ct-ph{display:flex;gap:8px}
+.ct-ph .cc{min-height:48px;padding:0 14px;border-radius:8px;background:#f3eee6;display:flex;align-items:center;font-weight:700;flex:none}
+.ct-err{display:none;gap:6px;align-items:flex-start;font-size:14px;line-height:20px;color:var(--err);font-weight:700}
+.ct-err svg{width:18px;height:18px;flex:none;margin-top:1px}
+.ct-f.err .ct-err{display:flex}
+.ct-f.err .input{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.ct-units{max-width:360px}
+.ct-form .btn{align-self:flex-start;height:56px;padding:0 30px;font-size:17px}
+.ct-sent{display:flex;flex-direction:column;gap:20px;padding:clamp(28px,4vw,48px);border-radius:24px;background:#d3ede6}
+.ct-sent svg{width:48px;height:48px;color:var(--t700)}
+.ct-sent h1{font-size:clamp(32px,3.4vw,40px);line-height:1.2;letter-spacing:-.03em}
+.ct-sent p{font-size:18px;line-height:28px;color:#32393c}
+.ct-sent a{color:var(--t700);font-weight:700;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.ct-strip{background:#f3eee6;padding:clamp(48px,5vw,64px) 0}
+.ct-strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:32px 64px}
+.ct-wa{display:flex;gap:16px;align-items:center}
+.ct-wa img{width:88px;height:88px;border-radius:8px;background:#fff;flex:none}
+.ct-strip p{font-size:14px;line-height:20px;color:#5a605e}
+.ct-strip a{font-weight:700;font-size:17px;color:var(--g900);unicode-bidi:isolate}
+.ct-strip a:hover{color:var(--t700);text-decoration:underline;text-underline-offset:4px}
+[data-theme=dark] :is(.ct){background:#14191b}
+[data-theme=dark] .ct-card{background:#1c2326;box-shadow:none;border:1px solid #2c3437}
+[data-theme=dark] :is(.ct-sub,.ct-req,.ct-f .opt,.ct-strip p){color:#a8b1b6}
+[data-theme=dark] .ct-f .input{background:#14191b;border-color:#3a4448;color:#edf2f1}
+[data-theme=dark] .ct-ph .cc{background:#252b2e;color:#edf2f1}
+[data-theme=dark] .ct-strip{background:#1c2326}
+[data-theme=dark] .ct-strip a{color:#edf2f1}
+[data-theme=dark] .ct-sent{background:#10594f}
+[data-theme=dark] .ct-sent :is(p,svg,a){color:#edf2f1}
+[data-theme=dark] .ct-err{color:#ff8a9c}
+</style>
+</head>
+<body data-page="contact">
+<main id="main" tabindex="-1">
+  <section class="ct"><div class="wrap ct-grid">
+    <div class="ct-side">
+      <img src="https://images.pexels.com/photos/5567186/pexels-photo-5567186.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="" width="1200" height="900">
+      <div class="ct-side-in">
+        <h2>What happens after you send this.</h2>
+        <ol class="ct-steps">
+          <li><span class="n">1</span><div><b>We call you</b><span>Within one working day, to learn about your apartment.</span></div></li>
+          <li><span class="n">2</span><div><b>We visit your building</b><span>An expert visit, usually this week.</span></div></li>
+          <li><span class="n">3</span><div><b>You get your report</b><span>Your building score, and what to fix. It's yours to keep.</span></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="ct-main" id="ct-main">
+      <div id="ct-formwrap">
+        <h1>Book a demo</h1>
+        <p class="ct-sub">Tell us a little about your apartment.</p>
+      </div>
+      <div class="ct-card" id="ct-card">
+        <form class="ct-form" id="ct-form" novalidate>
+          <p class="ct-req"><i aria-hidden="true">*</i> Required</p>
+          <div class="ct-two">
+            <div class="ct-f" data-f="name"><label for="f-name">Full name <span class="star" aria-hidden="true">*</span></label><input class="input" id="f-name" autocomplete="name" placeholder="Your full name" aria-required="true" aria-describedby="e-name"><p class="ct-err" id="e-name"></p></div>
+            <div class="ct-f" data-f="phone"><label for="f-phone">Mobile number <span class="star" aria-hidden="true">*</span></label><div class="ct-ph" dir="ltr"><span class="cc">+966</span><input class="input" id="f-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5X XXX XXXX" aria-required="true" aria-describedby="e-phone"></div><p class="ct-err" id="e-phone"></p></div>
+            <div class="ct-f" data-f="email"><label for="f-email">Email <span class="star" aria-hidden="true">*</span></label><input class="input" id="f-email" type="email" dir="ltr" autocomplete="email" placeholder="name@email.com" aria-required="true" aria-describedby="e-email"><p class="ct-err" id="e-email"></p></div>
+            <div class="ct-f" data-f="district"><label for="f-district">District <span class="star" aria-hidden="true">*</span></label><input class="input" id="f-district" autocomplete="address-level2" placeholder="e.g. Al Malqa" aria-required="true" aria-describedby="e-district"><p class="ct-err" id="e-district"></p></div>
+          </div>
+          <div class="ct-f ct-units" data-f="units"><label for="f-units">Number of apartments <span class="star" aria-hidden="true">*</span></label>
+            <select class="input" id="f-units" aria-required="true" aria-describedby="e-units"><option value="">Choose one</option><option value="1 apartment">1 apartment</option><option value="2 to 5 apartments">2 to 5 apartments</option><option value="6 to 20 apartments">6 to 20 apartments</option><option value="More than 20 apartments">More than 20 apartments</option></select><p class="ct-err" id="e-units"></p></div>
+          <div class="ct-f"><label for="f-msg">Anything we should know? <span class="opt">(optional)</span></label><textarea class="input" id="f-msg" rows="4" placeholder="e.g. a new building, ready in March"></textarea></div>
+          <button class="btn btn-primary" type="submit">Book a demo</button>
+        </form>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="ct-strip" aria-label="Other ways to reach us"><div class="wrap">
+    <div class="ct-wa"><img src="/assets/wa-qr.svg" alt="QR code that opens a WhatsApp chat with MyJurneez" width="88" height="88"><div><p>Phone and WhatsApp</p><a href="https://wa.me/966564066589" target="_blank" rel="noopener" dir="ltr">+966 56 406 6589</a></div></div>
+    <div><p>Email</p><a href="mailto:info@myjurneez.com">info@myjurneez.com</a></div>
+  </div></section>
+</main>
+<script src="/ar.js"></script>
+<script src="/site.js"></script>
+<script>
+(function () {
+  var AR = document.documentElement.lang === 'ar';
+  var T = AR ? {
+    name: 'أدخل اسمك الكامل.', phoneEmpty: 'أدخل رقم جوالك.', phone: 'أدخل 9 أرقام تبدأ بـ 5، مثل 5X XXX XXXX.', emailEmpty: 'أدخل بريدك الإلكتروني.', email: 'أدخل بريداً مثل name@email.com.', district: 'أدخل الحي الذي تقع فيه شقتك.', units: 'اختر عدد الشقق لديك.',
+    sentTitle: 'شكراً، {name}.', sentText: 'سيتصل بك فريقنا على {phone} خلال يوم عمل واحد لترتيب زيارة الخبير.', dist: 'الحي:', units2: 'عدد الشقق:', link: 'إلى ذلك الحين، تعرّف على طريقة عملنا'
+  } : {
+    name: 'Enter your full name.', phoneEmpty: 'Enter your mobile number.', phone: 'Enter 9 digits starting with 5, for example 5X XXX XXXX.', emailEmpty: 'Enter your email address.', email: 'Enter an email like name@email.com.', district: 'Enter the district of your apartment.', units: 'Choose how many apartments you have.',
+    sentTitle: 'Thank you, {name}.', sentText: 'Our team will call you on {phone} within one working day to arrange your expert visit.', dist: 'District:', units2: 'Apartments:', link: 'While you wait, see how we work'
+  };
+  var alertIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
+  var f = document.getElementById('ct-form'), tried = false;
+  function $(id) { return document.getElementById(id); }
+  function digits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('966') === 0 && d.length === 12) d = d.slice(3); if (d.indexOf('0') === 0 && d.length === 10) d = d.slice(1); return d; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function validate() {
+    var e = {}, v = { name: $('f-name').value.trim(), phone: digits($('f-phone').value), email: $('f-email').value.trim(), district: $('f-district').value.trim(), units: $('f-units').value };
+    if (!v.name) e.name = T.name;
+    if (!v.phone) e.phone = T.phoneEmpty; else if (!/^5\d{8}$/.test(v.phone)) e.phone = T.phone;
+    if (!v.email) e.email = T.emailEmpty; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) e.email = T.email;
+    if (!v.district) e.district = T.district;
+    if (!v.units) e.units = T.units;
+    ['name', 'phone', 'email', 'district', 'units'].forEach(function (k) {
+      var box = f.querySelector('[data-f=' + k + ']'), inp = $('f-' + k), on = !!e[k];
+      box.classList.toggle('err', on); inp.setAttribute('aria-invalid', on);
+      $('e-' + k).innerHTML = on ? alertIc + '<span>' + e[k] + '</span>' : '';
+    });
+    return { e: e, v: v };
+  }
+  f.addEventListener('input', function () { if (tried) validate(); });
+  f.addEventListener('change', function () { if (tried) validate(); });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault(); tried = true;
+    var r = validate(), first = ['name', 'phone', 'email', 'district', 'units'].filter(function (k) { return r.e[k]; })[0];
+    if (first) { $('f-' + first).focus(); return; }
+    var ph = '+966 ' + r.v.phone.slice(0, 2) + ' ' + r.v.phone.slice(2, 5) + ' ' + r.v.phone.slice(5);
+    var units = $('f-units').selectedOptions[0].textContent;
+    $('ct-formwrap').remove();
+    $('ct-card').outerHTML = '<div class="ct-sent" role="status" tabindex="-1" id="ct-sent">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 10"/></svg>' +
+      '<h1>' + esc(T.sentTitle.replace('{name}', r.v.name.split(/\s+/)[0])) + '</h1>' +
+      '<p>' + esc(T.sentText).replace('{phone}', '<span dir="ltr">' + ph + '</span>') + '</p>' +
+      '<p><strong>' + T.dist + '</strong> ' + esc(r.v.district) + '<br><strong>' + T.units2 + '</strong> ' + esc(units) + '</p>' +
+      '<a href="/services/rental-management">' + T.link + '</a></div>';
+    $('ct-sent').focus();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

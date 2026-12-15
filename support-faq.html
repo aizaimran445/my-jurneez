@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var d=document.documentElement,q=location.search.match(/[?&]lang=(ar|en)/);if(q)localStorage.setItem("mj-lang",q[1]);if(localStorage.getItem("mj-lang")==="ar"){d.lang="ar";d.dir="rtl"}if(localStorage.getItem("mj-theme")==="dark")d.dataset.theme="dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · MyJurneez</title>
+<meta name="description" content="What apartment owners ask MyJurneez most, answered in a few lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/inner.css"><link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/modes.css">
+<style>
+/* FAQ: same layout and copy as the live site (myjurneez.vercel.app, owner FAQ) */
+.fq-head{padding:clamp(112px,11vw,140px) 0 24px;background:var(--gd50)}
+.fq-head h1{font-size:clamp(38px,4.6vw,58px);line-height:1.04;letter-spacing:-.04em;font-weight:700}
+html[lang=ar] .fq-head h1{letter-spacing:0;line-height:1.25}
+.fq-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.fq-pill{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #e6e0d6;background:transparent;color:var(--g900);font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.fq-pill:hover{border-color:var(--t500);color:var(--t700)}
+.fq-pill[aria-pressed=true]{background:var(--t500);border-color:var(--t500);color:#fff}
+.fq-pill:focus-visible{outline:2px solid var(--t500);outline-offset:3px}
+.fq-body{padding:clamp(56px,7vw,104px) 0 clamp(80px,9vw,128px);background:var(--gd50)}
+.fq-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+@media (min-width:860px){.fq-grid{grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:start}}
+.fq-list{border-top:1px solid #e6e0d6}
+.fq-row{border-bottom:1px solid #e6e0d6}
+.fq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;background:none;border:0;cursor:pointer;text-align:start;font:inherit;color:var(--g900)}
+.fq-q span{font-family:var(--fh);font-weight:700;font-size:18px;line-height:26px;transition:color .2s}
+@media (min-width:860px){.fq-q span{font-size:19px;line-height:28px}}
+.fq-q:hover span{color:var(--t700)}
+.fq-q:focus-visible{outline:2px solid var(--t500);outline-offset:4px;border-radius:4px}
+.fq-q svg{width:24px;height:24px;flex:none;color:var(--t500);transition:transform .3s var(--ease)}
+.fq-q[aria-expanded=true] svg{transform:rotate(45deg)}
+.fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.fq-a>div{overflow:hidden}
+.fq-a p{font-size:17px;line-height:27px;color:#5a605e;padding:0 56px 28px 0;opacity:0;transition:opacity .25s ease}
+html[dir=rtl] .fq-a p{padding:0 0 28px 56px}
+.fq-row.open .fq-a{grid-template-rows:1fr}
+.fq-row.open .fq-a p{opacity:1;transition-delay:.08s}
+.fq-row[hidden]{display:none}
+.fq-aside{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+@media (min-width:860px){.fq-aside{position:sticky;top:100px}}
+.fq-arch{display:none;width:100%;height:260px;border-radius:999px 999px 16px 16px;overflow:hidden}
+.fq-arch img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:860px){.fq-arch{display:block}}
+.fq-aside h2{font-family:var(--fh);font-weight:700;font-size:26px;line-height:32px;letter-spacing:-.03em}
+html[lang=ar] .fq-aside h2{letter-spacing:0;line-height:38px}
+.fq-aside p{font-size:16px;line-height:24px;color:#5a605e}
+.fq-aside p a{color:var(--t700);font-weight:700;text-decoration:underline;text-underline-offset:3px;unicode-bidi:isolate}
+.fq-aside .btn{height:56px;padding:0 30px;font-size:17px}
+[data-theme=dark] :is(.fq-head,.fq-body){background:#14191b}
+[data-theme=dark] :is(.fq-list,.fq-row){border-color:#2c3437}
+[data-theme=dark] .fq-q{color:#edf2f1}
+[data-theme=dark] :is(.fq-a p,.fq-aside p){color:#a8b1b6}
+[data-theme=dark] .fq-pill{border-color:#3a4448;color:#edf2f1}
+[data-theme=dark] .fq-pill[aria-pressed=true]{background:#79beb0;border-color:#79beb0;color:#0b3630}
+[data-theme=dark] :is(.fq-q svg,.fq-aside p a){color:#79beb0}
+@media (prefers-reduced-motion:reduce){.fq-a,.fq-a p,.fq-q svg{transition:none}}
+</style>
+</head>
+<body data-page="faq">
+<main id="main" tabindex="-1">
+  <section class="fq-head" data-tone="a" aria-labelledby="t"><div class="wrap">
+    <h1 id="t">Frequently asked questions</h1>
+    <p class="sr" role="status" id="fq-status"></p>
+    <div class="fq-pills" role="group" aria-label="Filter questions by topic">
+      <button class="fq-pill" type="button" aria-pressed="true" data-t="all">All topics</button>
+      <button class="fq-pill" type="button" aria-pressed="false" data-t="start">Getting started</button>
+      <button class="fq-pill" type="button" aria-pressed="false" data-t="work">Working together</button>
+      <button class="fq-pill" type="button" aria-pressed="false" data-t="earn">Earnings</button>
+    </div>
+  </div></section>
+
+  <section class="fq-body" data-tone="a" aria-label="Questions"><div class="wrap"><div class="fq-grid">
+    <div class="fq-list" id="fq-list">
+      <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>What does MyJurneez do for apartment owners?</span></button><div class="fq-a"><div><p>We list your apartment on every channel, set prices daily, answer every guest, and pay you every month with one statement.</p></div></div></div>
+      <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>How do we get started?</span></button><div class="fq-a"><div><p>Book a demo. The first step is an expert visit: we inspect and score your building, and you keep the report.</p></div></div></div>
+      <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>Which apartments and owners do you work with?</span></button><div class="fq-a"><div><p>Furnished apartments in Riyadh, from studios to three bedrooms. We work with individual owners, building owners, landlords and developers.</p></div></div></div>
+      <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>What licence does my apartment need?</span></button><div class="fq-a"><div><p>A Ministry of Tourism licence: a permit for each apartment, or a licence for the whole building. We only list licensed apartments, and we help you with the licence.</p></div></div></div>
+      <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Where will my apartment be listed?</span></button><div class="fq-a"><div><p>On Airbnb, Booking.com, Gathern, Agoda and MyJurneez.com, all on one calendar. Booked on one, closed on all.</p></div></div></div>
+      <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Who looks after the guests?</span></button><div class="fq-a"><div><p>We do. Our team answers every guest message at any time, handles check-in and registers every guest in Shomoos. We raise things to you only when they need you.</p></div></div></div>
+      <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Is cleaning included?</span></button><div class="fq-a"><div><p>Not yet. Cleaning and maintenance stay with you or your building for now, and your building manager confirms each room is ready with one tap. Cleaning by MyJurneez is coming next.</p></div></div></div>
+      <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Can I keep renting my apartment myself?</span></button><div class="fq-a"><div><p>Yes. Add your own bookings, or keep nights for family, in your portal. Those nights close on every channel.</p></div></div></div>
+      <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>What does it cost?</span></button><div class="fq-a"><div><p>An agreed share of each booking’s revenue, after platform fees. No bookings, no fee, and nothing to pay upfront.</p></div></div></div>
+      <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>When and how am I paid?</span></button><div class="fq-a"><div><p>On the 5th of every month, by bank transfer, with a statement that lists every stay.</p></div></div></div>
+      <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>How long is the agreement?</span></button><div class="fq-a"><div><p>12 months, with 60 days’ notice to end it. These are our proposed terms; your agreement confirms them.</p></div></div></div>
+      <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>What can I see in the Owner Portal?</span></button><div class="fq-a"><div><p>Every booking from every channel, occupancy and earnings, for each apartment, in English or Arabic, on laptop or phone.</p></div></div></div>
+    </div>
+    <aside class="fq-aside" aria-labelledby="fq-aside-t">
+      <div class="fq-arch"><img src="https://images.pexels.com/photos/6585757/pexels-photo-6585757.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="" width="680" height="520" loading="lazy"></div>
+      <h2 id="fq-aside-t">Still wondering?</h2>
+      <p><span>Ask us on your demo call, or message us on WhatsApp at</span> <a href="https://wa.me/966564066589" target="_blank" rel="noopener" dir="ltr">+966 56 406 6589</a>.</p>
+      <a class="btn btn-primary" href="/support/contact">Book a demo</a>
+    </aside>
+  </div></div></section>
+</main>
+<script src="/ar.js"></script>
+<script src="/site.js"></script>
+<script>
+(function () {
+  var AR = document.documentElement.lang === 'ar';
+  var plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var rows = [].slice.call(document.querySelectorAll('.fq-row'));
+  var pills = [].slice.call(document.querySelectorAll('.fq-pill'));
+  var status = document.getElementById('fq-status');
+  var topicName = {};
+  pills.forEach(function (p) { topicName[p.dataset.t] = p.textContent.trim(); });
+  rows.forEach(function (r, i) {
+    var b = r.querySelector('.fq-q'), a = r.querySelector('.fq-a');
+    b.insertAdjacentHTML('beforeend', plus);
+    b.id = 'fq-q' + i; a.id = 'fq-a' + i;
+    b.setAttribute('aria-controls', a.id); a.setAttribute('role', 'region'); a.setAttribute('aria-labelledby', b.id);
+    b.addEventListener('click', function () { open(r.classList.contains('open') ? null : r); });
+  });
+  function open(row) {
+    rows.forEach(function (r) {
+      var on = r === row;
+      r.classList.toggle('open', on);
+      r.querySelector('.fq-q').setAttribute('aria-expanded', on);
+      r.querySelector('.fq-a').inert = !on;
+    });
+  }
+  function show(t) {
+    pills.forEach(function (p) { p.setAttribute('aria-pressed', p.dataset.t === t); });
+    var vis = rows.filter(function (r) { var on = t === 'all' || r.dataset.t === t; r.hidden = !on; return on; });
+    open(vis[0]);
+    var n = vis.length;
+    status.textContent = t === 'all'
+      ? (AR ? 'عرض كل الأسئلة (' + n + ')' : 'Showing all ' + n + ' questions')
+      : (AR ? 'عرض ' + n + ' أسئلة عن ' + topicName[t] : 'Showing ' + n + ' questions about ' + topicName[t].toLowerCase());
+    var list = document.getElementById('fq-list');
+    if (list.getBoundingClientRect().top < 72) list.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  pills.forEach(function (p) { p.addEventListener('click', function () { show(p.dataset.t); }); });
+  show('all');
+})();
+</script>
+</body>
+</html>
