@@ -17,7 +17,7 @@
 
   /* a section that moves on by itself: stops for good when the visitor takes over,
      holds while the pointer or focus is on it or it is off screen */
-  function auto(el, secs, pauseBtn) {
+  function auto(el, secs, pauseBtn, noHover) {
     if (RM.matches) return null;
     var st = { stopped: false, hover: false, vis: false };
     el.setAttribute('data-auto', ''); el.style.setProperty('--auto', secs + 's');
@@ -25,8 +25,10 @@
       el.classList.toggle('is-paused', st.stopped || st.hover || !st.vis);
       if (pauseBtn) { pauseBtn.innerHTML = st.stopped ? PLAY : PAUSE; pauseBtn.setAttribute('aria-label', st.stopped ? t('Play') : t('Pause')); }
     }
-    el.addEventListener('mouseenter', function () { st.hover = true; upd(); });
-    el.addEventListener('mouseleave', function () { st.hover = false; upd(); });
+    if (!noHover) {
+      el.addEventListener('mouseenter', function () { st.hover = true; upd(); });
+      el.addEventListener('mouseleave', function () { st.hover = false; upd(); });
+    }
     el.addEventListener('focusin', function () { st.hover = true; upd(); });
     el.addEventListener('focusout', function () { st.hover = false; upd(); });
     onView(el, function (v) { st.vis = v; upd(); });
@@ -125,7 +127,7 @@
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'xt-play';
     ctl.insertBefore(btn, ctl.firstChild);
-    var a = auto(c, 7, btn);
+    var a = auto(c, 7, btn, true); /* keeps moving under the mouse; the pause button and keyboard focus stop it */
     if (!a) { btn.remove(); return; }
     c.addEventListener('animationend', function (e) {
       if (!/^xDot/.test(e.animationName) || !a.running()) return;

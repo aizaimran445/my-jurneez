@@ -116,7 +116,39 @@
       dots.appendChild(d);
     });
     var cur = 0;
-    function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); view.scrollTo({ left: slides[i].offsetLeft - view.offsetLeft, behavior: RM.matches ? 'auto' : 'smooth' }); }
+    /* the slide glides sideways over 0.9s with an ease, and the photo travels a little slower than the
+       quote, so the change reads as one smooth sideways move; swipes and trackpad scrolls get the same depth */
+    var anim = 0;
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var to = slides[i].offsetLeft - view.offsetLeft;
+      if (RM.matches) { view.scrollTo({ left: to, behavior: 'auto' }); return; }
+      cancelAnimationFrame(anim);
+      var from = view.scrollLeft, t0 = 0, D = 900;
+      if (Math.abs(to - from) < 1) return;
+      view.classList.add('is-gliding');
+      (function step(t) {
+        if (!t0) t0 = t;
+        var x = Math.min(1, (t - t0) / D), e = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+        view.scrollLeft = from + (to - from) * e;
+        depth();
+        if (x < 1) anim = requestAnimationFrame(step); else { view.classList.remove('is-gliding'); sync(); }
+      })(performance.now());
+    }
+    function depth() {
+      if (RM.matches) return;
+      var vr = view.getBoundingClientRect(), w = vr.width || 1;
+      slides.forEach(function (s) {
+        var d = (s.getBoundingClientRect().left - vr.left) / w; /* 0 on stage, ±1 one slide away */
+        if (d < -1.2 || d > 1.2) return;
+        var ph = s.querySelector('.xt-photo'), qb = s.querySelector('.xt-q');
+        var m = d * (1 - Math.min(1, Math.abs(d))); /* 0 at rest, largest mid-move */
+        if (ph) ph.style.transform = 'translateX(' + (m * 36).toFixed(2) + '%)';
+        if (qb) { qb.style.transform = 'translateX(' + (-m * 14).toFixed(2) + '%)'; qb.style.opacity = Math.max(0, 1 - Math.abs(d) * 1.4).toFixed(3); }
+      });
+    }
+    view.addEventListener('scroll', function () { if (!view.classList.contains('is-gliding')) requestAnimationFrame(depth); }, { passive: true });
+
     function sync() {
       var w = view.clientWidth || 1, i = Math.round(Math.abs(view.scrollLeft) / w);
       cur = Math.max(0, Math.min(slides.length - 1, i));
@@ -134,7 +166,7 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur + (rtl ? 1 : -1)); }
     });
     var tmr; view.addEventListener('scroll', function () { clearTimeout(tmr); tmr = setTimeout(sync, 60); }, { passive: true });
-    addEventListener('resize', sync);
-    sync();
+    addEventListener('resize', function () { sync(); depth(); });
+    sync(); depth();
   });
 })();

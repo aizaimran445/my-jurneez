@@ -610,3 +610,8 @@ html[data-theme=dark] .xt-btn:hover{color:#1b0d25}
 /* the gold star on About keeps dark text in both modes */
 .ab-star,.ab-star b{color:#13201e!important}/* the welcome splash (first visit only) is not covered by the floating contact button */
 html.hv-intro:has(#hv-intro) .contact-fab{visibility:hidden}
+
+/* testimonials glide (15 Dec): the script drives scrollLeft with an ease, so snapping is lifted while it moves */
+.xt-view.is-gliding{scroll-snap-type:none;scroll-behavior:auto}
+.xt-photo,.xt-q{will-change:transform}
+@media (prefers-reduced-motion:reduce){.xt-photo,.xt-q{transform:none!important;opacity:1!important;will-change:auto}}
