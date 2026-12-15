@@ -10,17 +10,22 @@ The MyJurneez website: the owner site (short-stay management for apartment owner
 | `/about` | `about.html` |
 | `/services/expert-advisory` | `services-expert-advisory.html` |
 | `/services/rental-management` | `services-rental-management.html` |
+| `/services/booking-platform` | `services-booking-platform.html` |
+| `/contact` | `contact.html` |
+| `/sales` | `sales.html` (Talk to sales form) |
+| `/guest-support` | `guest-support.html` (Guest enquiries form) |
+| `/privacy`, `/terms`, `/cookies`, `/accessibility` | legal pages |
 | `/support/faq` | `support-faq.html` |
-| `/support/contact` | `support-contact.html` |
+| `/support/contact` | `support-contact.html` (redirects to `/sales`) |
 | `/book` | `book.html` (guest booking app, self-contained) |
 
 The clean URLs come from `vercel.json` (`cleanUrls` plus two rewrites for `/services/*` and `/support/*`). Another static host needs the same rules.
 
 ## Shared files
 
-- `ds.css`, `inner.css`, `home.css`, `home2.css`, `motion.css`, `modes.css`: styles. `modes.css` is loaded last and holds dark mode, Arabic, page transitions and the latest fixes.
-- `site.js`: header, footer, menus, language and theme switch, section tones, scroll reveals. `home.js`: home page only.
-- `ar.js`: Arabic text for the owner site (English string → Arabic).
+- `ds.css`, `inner.css`, `home.css`, `home2.css`, `motion.css`, `modes.css`: styles. `review.css`, `v2.css`, `v3.css`: the redesign (rounds 1 to 3); `v3.css` is loaded last. `forms.css`: the sales and guest forms.
+- `site.js`: header, footer, menus, language and theme switch, section tones, scroll reveals. `v2.js`, `v3.js`: section motion, tabs, autoplay. `forms.js`: form checks.
+- `ar.js`, `ar-review.js`: Arabic text (English string → Arabic).
 - `assets/`: logos and the WhatsApp QR code. Apartment photos are loaded from Pexels.
 
 ## Before launch
@@ -32,3 +37,12 @@ The clean URLs come from `vercel.json` (`cleanUrls` plus two rewrites for `/serv
 ## Working on it
 
 Pull before you edit. Pushing to `main` deploys the live site.
+
+## Media and fonts (round 3)
+
+Every photo, the hero video and the fonts are now stored in the repo instead of being loaded from Pexels, Unsplash and Google Fonts:
+
+- `assets/media/`: all photos and the three sizes of the hero video
+- `assets/fonts/`: DM Sans and Almarai (`fonts.css` plus .woff2 files)
+
+`book.html` is unchanged and still loads its own images from the web.

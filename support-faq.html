@@ -6,17 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ · MyJurneez</title>
 <meta name="description" content="What apartment owners ask MyJurneez most, answered in a few lines.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/inner.css"><link rel="stylesheet" href="/motion.css">
-<link rel="stylesheet" href="/modes.css">
+<link rel="stylesheet" href="/modes.css"><link rel="stylesheet" href="/review.css"><link rel="stylesheet" href="/v2.css"><link rel="stylesheet" href="/v3.css">
 <style>
 /* FAQ: same layout and copy as the live site (myjurneez.vercel.app, owner FAQ) */
-.fq-head{padding:clamp(112px,11vw,140px) 0 24px;background:var(--gd50)}
+.fq-head{padding:clamp(112px,11vw,144px) 0 24px;background:var(--gd50)}
 .fq-head h1{font-size:clamp(38px,4.6vw,58px);line-height:1.04;letter-spacing:-.04em;font-weight:700}
 html[lang=ar] .fq-head h1{letter-spacing:0;line-height:1.25}
 .fq-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.fq-pill{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #e6e0d6;background:transparent;color:var(--g900);font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.fq-pill{min-height:44px;padding:0 24px;border-radius:999px;border:1px solid #e6e0d6;background:transparent;color:var(--g900);font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
 .fq-pill:hover{border-color:var(--t500);color:var(--t700)}
 .fq-pill[aria-pressed=true]{background:var(--t500);border-color:var(--t500);color:#fff}
 .fq-pill:focus-visible{outline:2px solid var(--t500);outline-offset:3px}
@@ -25,7 +24,7 @@ html[lang=ar] .fq-head h1{letter-spacing:0;line-height:1.25}
 @media (min-width:860px){.fq-grid{grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:start}}
 .fq-list{border-top:1px solid #e6e0d6}
 .fq-row{border-bottom:1px solid #e6e0d6}
-.fq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;background:none;border:0;cursor:pointer;text-align:start;font:inherit;color:var(--g900)}
+.fq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;background:none;border:0;cursor:pointer;text-align:start;font:inherit;color:var(--g900)}
 .fq-q span{font-family:var(--fh);font-weight:700;font-size:18px;line-height:26px;transition:color .2s}
 @media (min-width:860px){.fq-q span{font-size:19px;line-height:28px}}
 .fq-q:hover span{color:var(--t700)}
@@ -34,12 +33,12 @@ html[lang=ar] .fq-head h1{letter-spacing:0;line-height:1.25}
 .fq-q[aria-expanded=true] svg{transform:rotate(45deg)}
 .fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
 .fq-a>div{overflow:hidden}
-.fq-a p{font-size:17px;line-height:27px;color:#5a605e;padding:0 56px 28px 0;opacity:0;transition:opacity .25s ease}
-html[dir=rtl] .fq-a p{padding:0 0 28px 56px}
+.fq-a p{font-size:17px;line-height:27px;color:#5a605e;padding:0 56px 32px 0;opacity:0;transition:opacity .25s ease}
+html[dir=rtl] .fq-a p{padding:0 0 32px 56px}
 .fq-row.open .fq-a{grid-template-rows:1fr}
 .fq-row.open .fq-a p{opacity:1;transition-delay:.08s}
 .fq-row[hidden]{display:none}
-.fq-aside{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.fq-aside{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 @media (min-width:860px){.fq-aside{position:sticky;top:100px}}
 .fq-arch{display:none;width:100%;height:260px;border-radius:999px 999px 16px 16px;overflow:hidden}
 .fq-arch img{width:100%;height:100%;object-fit:cover;display:block}
@@ -48,7 +47,7 @@ html[dir=rtl] .fq-a p{padding:0 0 28px 56px}
 html[lang=ar] .fq-aside h2{letter-spacing:0;line-height:38px}
 .fq-aside p{font-size:16px;line-height:24px;color:#5a605e}
 .fq-aside p a{color:var(--t700);font-weight:700;text-decoration:underline;text-underline-offset:3px;unicode-bidi:isolate}
-.fq-aside .btn{height:56px;padding:0 30px;font-size:17px}
+.fq-aside .btn{height:56px;padding:0 32px;font-size:17px}
 [data-theme=dark] :is(.fq-head,.fq-body){background:#14191b}
 [data-theme=dark] :is(.fq-list,.fq-row){border-color:#2c3437}
 [data-theme=dark] .fq-q{color:#edf2f1}
@@ -62,7 +61,7 @@ html[lang=ar] .fq-aside h2{letter-spacing:0;line-height:38px}
 <body data-page="faq">
 <main id="main" tabindex="-1">
   <section class="fq-head" data-tone="a" aria-labelledby="t"><div class="wrap">
-    <h1 id="t">Frequently asked questions</h1>
+    <p class="eyebrow">FAQ for apartment owners</p><h1 id="t">Your questions, answered.</h1>
     <p class="sr" role="status" id="fq-status"></p>
     <div class="fq-pills" role="group" aria-label="Filter questions by topic">
       <button class="fq-pill" type="button" aria-pressed="true" data-t="all">All topics</button>
@@ -75,28 +74,29 @@ html[lang=ar] .fq-aside h2{letter-spacing:0;line-height:38px}
   <section class="fq-body" data-tone="a" aria-label="Questions"><div class="wrap"><div class="fq-grid">
     <div class="fq-list" id="fq-list">
       <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>What does MyJurneez do for apartment owners?</span></button><div class="fq-a"><div><p>We list your apartment on every channel, set prices daily, answer every guest, and pay you every month with one statement.</p></div></div></div>
-      <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>How do we get started?</span></button><div class="fq-a"><div><p>Book a demo. The first step is an expert visit: we inspect and score your building, and you keep the report.</p></div></div></div>
+      <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>How do I get started?</span></button><div class="fq-a"><div><p>Talk to our sales team. The first step is an expert visit: we inspect and score your property, and you keep the report.</p></div></div></div>
       <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>Which apartments and owners do you work with?</span></button><div class="fq-a"><div><p>Furnished apartments in Riyadh, from studios to three bedrooms. We work with individual owners, building owners, landlords and developers.</p></div></div></div>
       <div class="fq-row" data-t="start"><button class="fq-q" type="button"><span>What licence does my apartment need?</span></button><div class="fq-a"><div><p>A Ministry of Tourism licence: a permit for each apartment, or a licence for the whole building. We only list licensed apartments, and we help you with the licence.</p></div></div></div>
       <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Where will my apartment be listed?</span></button><div class="fq-a"><div><p>On Airbnb, Booking.com, Gathern, Agoda and MyJurneez.com, all on one calendar. Booked on one, closed on all.</p></div></div></div>
       <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Who looks after the guests?</span></button><div class="fq-a"><div><p>We do. Our team answers every guest message at any time, handles check-in and registers every guest in Shomoos. We raise things to you only when they need you.</p></div></div></div>
       <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Is cleaning included?</span></button><div class="fq-a"><div><p>Not yet. Cleaning and maintenance stay with you or your building for now, and your building manager confirms each room is ready with one tap. Cleaning by MyJurneez is coming next.</p></div></div></div>
-      <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Can I keep renting my apartment myself?</span></button><div class="fq-a"><div><p>Yes. Add your own bookings, or keep nights for family, in your portal. Those nights close on every channel.</p></div></div></div>
+      <div class="fq-row" data-t="work"><button class="fq-q" type="button"><span>Can I keep renting my apartment myself?</span></button><div class="fq-a"><div><p>Yes. Add your own bookings, or keep nights for family, on your dashboard. Those nights close on every channel.</p></div></div></div>
       <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>What does it cost?</span></button><div class="fq-a"><div><p>An agreed share of each booking’s revenue, after platform fees. No bookings, no fee, and nothing to pay upfront.</p></div></div></div>
       <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>When and how am I paid?</span></button><div class="fq-a"><div><p>On the 5th of every month, by bank transfer, with a statement that lists every stay.</p></div></div></div>
       <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>How long is the agreement?</span></button><div class="fq-a"><div><p>12 months, with 60 days’ notice to end it. These are our proposed terms; your agreement confirms them.</p></div></div></div>
-      <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>What can I see in the Owner Portal?</span></button><div class="fq-a"><div><p>Every booking from every channel, occupancy and earnings, for each apartment, in English or Arabic, on laptop or phone.</p></div></div></div>
+      <div class="fq-row" data-t="earn"><button class="fq-q" type="button"><span>What can I see on my dashboard?</span></button><div class="fq-a"><div><p>Every booking from every channel, occupancy and earnings, for each apartment, in English or Arabic, on laptop or phone.</p></div></div></div>
     </div>
     <aside class="fq-aside" aria-labelledby="fq-aside-t">
-      <div class="fq-arch"><img src="https://images.pexels.com/photos/6585757/pexels-photo-6585757.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="" width="680" height="520" loading="lazy"></div>
+      <div class="fq-arch"><img src="/assets/media/pexels-6585757-w1600.jpg" alt="" width="680" height="520" loading="lazy"></div>
       <h2 id="fq-aside-t">Still wondering?</h2>
       <p><span>Ask us on your demo call, or message us on WhatsApp at</span> <a href="https://wa.me/966564066589" target="_blank" rel="noopener" dir="ltr">+966 56 406 6589</a>.</p>
-      <a class="btn btn-primary" href="/support/contact">Book a demo</a>
+      <a class="btn btn-primary" href="/sales">Talk to sales</a>
     </aside>
   </div></div></section>
 </main>
-<script src="/ar.js"></script>
+<script src="/ar.js"></script><script src="/ar-review.js"></script>
 <script src="/site.js"></script>
+<script src="/v2.js"></script><script src="/v3.js"></script>
 <script>
 (function () {
   var AR = document.documentElement.lang === 'ar';

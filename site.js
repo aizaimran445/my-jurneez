@@ -64,22 +64,32 @@
 
   /* ---------- routes ---------- */
   var home = '/';
+  /* review 14 Dec: one name per page everywhere (nav, footer, buttons); service links open in a new tab */
   var services = [
-    ['advisory', '/services/expert-advisory', 'compass', 'Expert advisory', 'We research your market and build your business plan', 'Our edge'],
-    ['management', '/services/rental-management', 'key', 'Rental management', 'Guests, listings, pricing and care, handled for you'],
-    ['platform', '/book', 'globe', 'Booking platform', 'MyJurneez.com, where guests book us directly']
+    ['advisory', '/services/expert-advisory', 'compass', 'Business development'],
+    ['management', '/services/rental-management', 'key', 'Rental management'],
+    ['platform', '/services/booking-platform', 'globe', 'Booking platform']
   ];
   var support = [
-    ['faq', '/support/faq', 'help', 'FAQ', 'Short answers to what owners ask most'],
-    ['contact', '/support/contact', 'chat', 'Contact us', 'Call, WhatsApp, email or visit us']
+    ['sales', '/sales', 'headset', 'Talk to sales'],
+    ['faq', '/support/faq', 'help', 'FAQ'],
+    ['contact', '/contact', 'chat', 'Contact us']
   ];
+  var legal = [
+    ['privacy', '/privacy', 'Privacy policy'],
+    ['terms', '/terms', 'Terms of service'],
+    ['cookies', '/cookies', 'Cookie policy'],
+    ['accessibility', '/accessibility', 'Accessibility statement']
+  ];
+  var NEW_TAB = ' target="_blank" rel="noopener"';
+  MJ.contact = { phone: '+966 56 406 6589', tel: '+966564066589', email: 'info@myjurneez.com', address: 'Riyadh, Saudi Arabia' };
   function cur(id) { return id === page ? ' aria-current="page"' : ''; }
   function popItems(list) {
     return list.map(function (s) {
-      return '<a class="pl" href="' + s[1] + '"' + cur(s[0]) + '>' + s[3] + '</a>';
+      return '<a class="pl" href="' + s[1] + '"' + cur(s[0]) + NEW_TAB + '>' + s[3] + '</a>';
     }).join('');
   }
-  var inServices = services.some(function (s) { return s[0] === page; }), inSupport = support.some(function (s) { return s[0] === page; });
+  var inServices = services.some(function (s) { return s[0] === page; });
   var brand = '<img class="full on-light" src="/assets/logo-light.png" alt="MyJurneez home" width="837" height="200"><img class="full on-dark" src="/assets/logo-dark.png" alt="" width="837" height="200">';
 
   var header =
@@ -89,9 +99,8 @@
       '<nav class="nav" aria-label="Main">' +
         '<div class="dd"><button class="navlink' + (inServices ? ' current' : '') + '" aria-expanded="false" aria-controls="pop-svc">Our services' + MJ.icon('chev') + '</button><div class="pop" id="pop-svc">' + popItems(services) + '</div></div>' +
         '<a class="navlink" href="/about"' + cur('about') + '>About us</a>' +
-        '<div class="dd"><button class="navlink' + (inSupport ? ' current' : '') + '" aria-expanded="false" aria-controls="pop-sup">Support' + MJ.icon('chev') + '</button><div class="pop" id="pop-sup">' + popItems(support) + '</div></div>' +
       '</nav>' +
-      '<div class="hdr-actions"><button class="tgl lang-tgl" type="button" data-lang>' + (AR ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>') + '</button><button class="tgl theme-tgl" type="button" data-theme-tgl aria-pressed="false" aria-label="Dark mode">' + MJ.icon('moon', 'i-moon') + MJ.icon('sun', 'i-sun') + '</button><a class="btn btn-tertiary stay-link" href="/book">Book a stay</a>' +
+      '<div class="hdr-actions"><button class="tgl theme-tgl" type="button" data-theme-tgl aria-pressed="false" aria-label="Dark mode">' + MJ.icon('moon', 'i-moon') + MJ.icon('sun', 'i-sun') + '</button><button class="tgl lang-tgl" type="button" data-lang>' + (AR ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>') + '</button><a class="btn btn-tertiary stay-link" href="/contact"' + cur('contact') + '>Contact us</a>' +
       '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">' + MJ.icon('menu') + '</button></div>' +
     '</div></div></header>' +
     '<div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Menu">' +
@@ -99,49 +108,49 @@
       '<nav class="sh-nav" aria-label="Site">' +
         '<details class="sh-dd"' + (inServices ? ' open' : '') + '><summary class="sh-l' + (inServices ? ' current' : '') + '">Our services' + MJ.icon('chev') + '</summary><div class="sh-sub">' + popItems(services) + '</div></details>' +
         '<a class="sh-l" href="/about"' + cur('about') + '>About us</a>' +
-        '<details class="sh-dd"' + (inSupport ? ' open' : '') + '><summary class="sh-l' + (inSupport ? ' current' : '') + '">Support' + MJ.icon('chev') + '</summary><div class="sh-sub">' + popItems(support) + '</div></details>' +
       '</nav>' +
-      '<div class="sheet-tgls"><button class="tgl lang-tgl" type="button" data-lang>' + (AR ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>') + '</button><button class="tgl theme-tgl" type="button" data-theme-tgl aria-pressed="false" aria-label="Dark mode">' + MJ.icon('moon', 'i-moon') + MJ.icon('sun', 'i-sun') + '</button></div>' +
-      '<a class="btn sh-stay" href="/book">Book a stay</a>' +
+      '<div class="sheet-tgls"><button class="tgl theme-tgl" type="button" data-theme-tgl aria-pressed="false" aria-label="Dark mode">' + MJ.icon('moon', 'i-moon') + MJ.icon('sun', 'i-sun') + '</button><button class="tgl lang-tgl" type="button" data-lang>' + (AR ? '<span lang="en">English</span>' : '<span lang="ar">العربية</span>') + '</button></div>' +
+      '<a class="btn sh-stay" href="/contact">Contact us</a>' +
     '</div></div>';
 
   var foot =
-    '<footer class="foot"><div class="wrap"><div class="foot-grid">' +
-      '<div class="foot-brand"><img src="/assets/logo-dark.png" alt="MyJurneez" width="837" height="200"><p class="muted" style="margin-top:22px;padding-inline-start:8px;max-width:320px;font-size:13px;line-height:18px;color:rgba(255,255,255,.7)">Riyadh, Saudi Arabia.</p></div>' +
-      '<div><h2 class="foot-h">Our services</h2><ul>' + services.map(function (s) { return '<li><a href="' + s[1] + '">' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div><h2 class="foot-h">Company</h2><ul><li><a href="/about">About us</a></li><li><a href="/book">Book a stay</a></li></ul></div>' +
-      '<div><h2 class="foot-h">Support</h2><ul>' + support.map(function (s) { return '<li><a href="' + s[1] + '">' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div class="foot-social"><h2 class="foot-h">Follow us</h2><div class="soc">' +
+    '<footer class="foot"><i class="najdi-band" aria-hidden="true"></i><div class="wrap"><div class="foot-grid">' +
+      '<div class="foot-brand"><img src="/assets/logo-dark.png" alt="MyJurneez" width="837" height="200"></div>' +
+      '<div><h2 class="foot-h">Direct links</h2><ul>' + services.map(function (s) { return '<li><a href="' + s[1] + '"' + NEW_TAB + '>' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
+      '<div class="foot-stack"><h2 class="foot-h"><a href="/about">About us</a></h2><h2 class="foot-h"><a href="/support/faq">FAQ</a></h2></div>' +
+      '<div><h2 class="foot-h">Client support</h2><ul><li><a href="/sales">Talk to sales</a></li></ul></div>' +
+      '<div><h2 class="foot-h">Guest support</h2><ul><li><a href="/book"' + NEW_TAB + '>Book a stay</a></li><li><a href="/guest-support">Guest enquiries</a></li></ul></div>' +
+      '<div class="foot-direct"><h2 class="foot-h">Reach us directly</h2><ul>' +
+        '<li><a href="tel:' + MJ.contact.tel + '" dir="ltr">' + MJ.icon('phone') + '<span>' + MJ.contact.phone + '</span></a></li>' +
+        '<li><a href="mailto:' + MJ.contact.email + '">' + MJ.icon('mail') + '<span>' + MJ.contact.email + '</span></a></li>' +
+        '<li><span class="foot-addr">' + MJ.icon('pin') + '<span>' + MJ.contact.address + '</span></span></li>' +
+      '</ul></div>' +
+    '</div>' +
+    '<div class="foot-legal"><nav aria-label="Legal"><ul>' + legal.map(function (s) { return '<li><a href="' + s[1] + '"' + cur(s[0]) + '>' + s[2] + '</a></li>'; }).join('') + '</ul></nav></div>' +
+    '<div class="foot-bottom"><span>© 2026 MyJurneez. Riyadh, Saudi Arabia.</span>' +
+      '<div class="foot-social"><span class="sr">Follow us</span><div class="soc">' +
 '<a href="#" data-placeholder aria-label="MyJurneez on Instagram (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 3.6c2.7 0 3 0 4.1.1 2.8.1 4.1 1.4 4.2 4.2.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.8-1.4 4.1-4.2 4.2-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.8-.1-4.1-1.4-4.2-4.2C3.6 15 3.6 14.7 3.6 12s0-3 .1-4.1C3.8 5.1 5.1 3.8 7.9 3.7 9 3.6 9.3 3.6 12 3.6ZM12 2C9.3 2 8.9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on X (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.3L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7L17.8 3Zm-1 16.2h1.7L7.3 4.7H5.5l11.3 14.5Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on LinkedIn (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.4V20h3.5V8.8ZM5.2 3.4a2 2 0 1 0 0 4.1 2 2 0 0 0 0-4.1ZM20.6 13.9c0-3-.7-5.4-4.2-5.4-1.7 0-2.8.9-3.3 1.8V8.8H9.8V20h3.5v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.5v-6.1Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on TikTok (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2-2.8V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on Snapchat (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c2.6 0 4.9 2 4.9 5v2.1c.5.2 1.3-.3 1.7 0 .5.4.2 1-.4 1.3-.6.3-1.6.5-1.5 1.1.4 1.6 1.8 3.2 3.5 3.6.4.1.4.5.1.7-.6.4-1.5.4-2 .7-.3.3-.1 1-.6 1.1-.6.1-1.4-.3-2.4 0-1.1.3-1.9 1.6-3.3 1.6s-2.2-1.3-3.3-1.6c-1-.3-1.8.1-2.4 0-.5-.1-.3-.8-.6-1.1-.5-.3-1.4-.3-2-.7-.3-.2-.3-.6.1-.7 1.7-.4 3.1-2 3.5-3.6.1-.6-.9-.8-1.5-1.1-.6-.3-.9-.9-.4-1.3.4-.3 1.2.2 1.7 0V7.5c0-3 2.3-5 4.9-5Z"/></svg></a>' +
       '</div></div>' +
-    '</div><div class="foot-bottom"><span>© 2026 MyJurneez. Riyadh, Saudi Arabia.</span><span>info@myjurneez.com · +966 56 406 6589</span></div></div></footer>';
+    '</div></div></footer>';
 
-  /* sticky sales button + drawer */
-  var drawer =
-    '<button class="fab" type="button" aria-haspopup="dialog" aria-controls="sales">' + MJ.icon('headset') + '<span class="long">Talk to our sales team</span><span class="short">Talk to sales</span></button>' +
-    '<div class="drawer" id="sales" aria-hidden="true"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sales-t">' +
-      '<div class="panel-head"><div><h2 class="h2" id="sales-t">Talk to our sales team</h2><p class="muted" style="margin-top:4px">Tell us about your building. We reply within one working day.</p></div><button class="icon-btn" type="button" data-close aria-label="Close">' + MJ.icon('close') + '</button></div>' +
-      '<div class="panel-body" data-form>' +
-        '<div class="ways"><a class="way" href="tel:+966564066589">' + MJ.icon('phone') + 'Call</a><a class="way" href="https://wa.me/966564066589" target="_blank" rel="noopener">' + MJ.icon('whatsapp') + 'WhatsApp</a><a class="way" href="mailto:info@myjurneez.com">' + MJ.icon('mail') + 'Email</a></div>' +
-        '<p class="or">or ask us to call you</p>' +
-        '<form novalidate class="acc" style="gap:16px">' +
-          '<div class="field" data-req="name"><label for="sp-name">Full name</label><input class="input" id="sp-name" name="name" autocomplete="name"><span class="msg">' + MJ.icon('info') + 'Enter your full name.</span></div>' +
-          '<div class="field" data-req="phone"><label for="sp-phone">Mobile number</label><input class="input" id="sp-phone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="5X XXX XXXX" aria-describedby="f-phone-h"><span class="hint" id="f-phone-h">Saudi mobile, 9 digits starting with 5</span><span class="msg">' + MJ.icon('info') + 'Enter 9 digits starting with 5.</span></div>' +
-          '<div class="field"><label for="sp-units">Apartments <span class="opt">(optional)</span></label><select class="input" id="sp-units" name="units"><option value="">Choose one</option><option>A whole building</option><option>1 apartment</option><option>2 to 5 apartments</option><option>6 to 20 apartments</option><option>More than 20</option></select></div>' +
-          '<div class="field"><label for="sp-dist">District <span class="opt">(optional)</span></label><input class="input" id="sp-dist" name="district" autocomplete="address-level2" placeholder="e.g. Al Malqa"></div>' +
-          '<button class="btn btn-primary" type="submit">Request a call ' + MJ.icon('arrow', 'arrow') + '</button>' +
-          '<p class="caption">We use your details only to contact you about your building.</p>' +
-        '</form>' +
-      '</div>' +
-      '<div class="panel-body" data-done hidden><div class="alert" role="status">' + MJ.icon('check') + '<div><b>Thank you. We will call you within one working day.</b><br><span class="muted">Preview only: this form is not sent anywhere yet.</span></div></div></div>' +
-    '</div></div>';
+  /* review 14 Dec: the sticky sales button and side panel are gone. A small contact icon sits in the corner instead;
+     it opens the contact page (phone, email, office, and the two ways to reach us) in a new tab. */
+  var corner = page === 'contact' ? '' :
+    '<a class="contact-fab" href="/contact"' + NEW_TAB + ' aria-label="Contact us">' + MJ.icon('chat') + '<span class="contact-fab-tip" aria-hidden="true">Contact us</span></a>';
 
   body.insertAdjacentHTML('afterbegin', header);
-  body.insertAdjacentHTML('beforeend', foot + drawer);
+  body.insertAdjacentHTML('beforeend', foot + corner);
+  /* every "Talk to our sales team" button now goes to the sales page */
+  document.querySelectorAll('button[data-sales]').forEach(function (b) {
+    var a = document.createElement('a');
+    a.className = b.className; a.href = '/sales'; a.innerHTML = b.innerHTML;
+    if (b.getAttribute('style')) a.setAttribute('style', b.getAttribute('style'));
+    b.replaceWith(a);
+  });
   document.querySelectorAll('i[data-icon]').forEach(function (i) { i.outerHTML = MJ.icon(i.dataset.icon); });
   document.querySelectorAll("a[data-home]").forEach(function (a) { a.href = home; });
 
@@ -155,7 +164,7 @@
     todo.forEach(function (n) { var k = norm(n.nodeValue); if (k && D[k]) { var m = n.nodeValue.match(/^\s*/)[0], e = n.nodeValue.match(/\s*$/)[0]; n.nodeValue = m + D[k] + e; } });
     document.querySelectorAll("[aria-label], [alt], [placeholder], [title]").forEach(function (el) { ["aria-label", "alt", "placeholder", "title"].forEach(function (a) { var v = el.getAttribute(a); if (v && D[norm(v)]) el.setAttribute(a, D[norm(v)]); }); });
     /* labels inside drawings: centre them in their pill, since Arabic runs the other way */
-    document.querySelectorAll("svg:not(.il) text").forEach(function (t) { var r = t.previousElementSibling; while (r && r.tagName !== "rect") r = r.previousElementSibling; if (!r) return; t.setAttribute("x", +r.getAttribute("x") + r.getAttribute("width") / 2); t.setAttribute("text-anchor", "middle"); t.setAttribute("direction", "rtl"); });
+    document.querySelectorAll("svg:not(.il):not(.eco-art):not(.nx-g) text").forEach(function (t) { var r = t.previousElementSibling; while (r && r.tagName !== "rect") r = r.previousElementSibling; if (!r) return; t.setAttribute("x", +r.getAttribute("x") + r.getAttribute("width") / 2); t.setAttribute("text-anchor", "middle"); t.setAttribute("direction", "rtl"); });
     document.title = document.title.split(" · ").map(function (p) { return D[p] || p; }).join(" · ");
   }
   function themeLabel() {
@@ -183,9 +192,8 @@
   dds.forEach(function (d) {
     var b = d.querySelector('button'), t;
     function open() { closeDD(d); d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    /* opens on click only (review 14 Dec) */
     b.addEventListener('click', function () { d.classList.contains('open') ? closeDD() : open(); });
-    d.addEventListener('mouseenter', function () { if (matchMedia('(hover:hover)').matches) { clearTimeout(t); t = setTimeout(open, 80); } });
-    d.addEventListener('mouseleave', function () { clearTimeout(t); t = setTimeout(function () { if (!d.contains(document.activeElement)) closeDD(); }, 220); });
     d.addEventListener('focusout', function (e) { if (!d.contains(e.relatedTarget)) closeDD(); });
     d.addEventListener('keydown', function (e) {
       var items = [].slice.call(d.querySelectorAll('.pop a')), i = items.indexOf(document.activeElement);
@@ -219,38 +227,14 @@
     });
     el.querySelectorAll('[data-close]').forEach(function (c) { c.addEventListener('click', function () { closeDlg(el); }); });
   }
-  var sheet = document.getElementById('sheet'), sales = document.getElementById('sales');
-  trap(sheet); trap(sales);
+  var sheet = document.getElementById('sheet');
+  trap(sheet);
+  MJ.openDlg = openDlg; MJ.closeDlg = closeDlg; MJ.trap = trap;
   document.querySelector('.menu-btn').addEventListener('click', function () { openDlg(sheet, this); });
-  MJ.openSales = function (opener) { if (sheet.classList.contains('open')) closeDlg(sheet); openDlg(sales, opener); };
-  document.addEventListener('click', function (e) { var t = e.target.closest('[data-sales], .fab'); if (t) { e.preventDefault(); MJ.openSales(t); } });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var o = document.activeElement && document.activeElement.closest('.dd.open'); closeDD(); if (o) o.querySelector('button').focus(); });
 
-  /* form validation (inline, on submit and on blur after first error) */
-  var form = sales.querySelector('form');
-  function check(f) {
-    var ok = true;
-    f.querySelectorAll('[data-req]').forEach(function (fd) {
-      var v = fd.querySelector('input').value.trim(), bad = fd.dataset.req === 'phone' ? !/^5\d{8}$/.test(v.replace(/\s/g, '')) : v.length < 2;
-      fd.classList.toggle('err', bad); fd.querySelector('input').setAttribute('aria-invalid', bad);
-      if (bad && ok) { fd.querySelector('input').focus(); ok = false; }
-    });
-    return ok;
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!check(form)) return;
-    sales.querySelector('[data-form]').hidden = true; sales.querySelector('[data-done]').hidden = false;
-  });
-  MJ.check = check;
-
-  /* header shadow + fab tuck on the home hero */
-  var hero = document.querySelector('[data-hero]'), fab = document.querySelector('.fab');
-  function onScroll() {
-    hdr.classList.toggle('scrolled', scrollY > 8);
-    var endCta = document.querySelector(".cta-x"), er = endCta && endCta.getBoundingClientRect();
-    fab.classList.toggle("tucked", (hero && hero.getBoundingClientRect().bottom > innerHeight * 0.6) || !!(er && er.top < innerHeight * 0.9 && er.bottom > 0));
-  }
+  /* header shadow */
+  function onScroll() { hdr.classList.toggle('scrolled', scrollY > 8); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* accordions */
@@ -264,9 +248,10 @@
   /* reveal + counters */
   function count(el) {
     var to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
-    if (RM) { el.textContent = pre + to.toFixed(dec) + suf; return; }
+    function fmt(v) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+    if (RM) { el.textContent = pre + fmt(to) + suf; return; }
     var t0 = performance.now();
-    (function s(t) { var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); el.textContent = pre + (to * e).toFixed(dec) + suf; if (p < 1) requestAnimationFrame(s); })(t0);
+    (function s(t) { var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); el.textContent = pre + fmt(to * e) + suf; if (p < 1) requestAnimationFrame(s); })(t0);
   }
   MJ.observe = function (root) {
     var io = new IntersectionObserver(function (es) {
@@ -290,7 +275,7 @@
     function update() {
       raf = 0;
       var y = scrollY, dy = y - lastY; lastY = y;
-      var menu = sheet.classList.contains('open') || sales.classList.contains('open') || !!document.querySelector('.dd.open');
+      var menu = sheet.classList.contains('open') || !!document.querySelector('.dd.open');
       root.classList.toggle('hv-menu', menu);
       var hh0 = pin ? pin.offsetHeight * .8 : 160;
       if (dy < 0) { upD -= dy; downD = 0; } else if (dy > 0) { downD += dy; upD = 0; }
@@ -339,7 +324,6 @@
       ['.quote-x', 'line', 1500, 120, 160, '::before'],
       ['.clients-x > li', 'up', 900, 120, 80],
       ['.cta-x p', 'up', 1100, 260, 0],
-      ['.cta-x .btn-row', 'pop', 1100, 420, 0],
       [S + ':is(.zoom, .portal, .browser, .docs, .cal, .form-card)', 'curtain', 1600, 80, 120],
       [S + ':is(.pstep, .bda > *, .who > *, .team > *, .route > li, .related > a)', 'rise', 1300, 100, 140],
       [S + ':is(.ticks li, .chan li, .chan-list > *, .acc-item, .next-x li, .know-x > *)', 'up', 900, 160, 70],
@@ -355,7 +339,6 @@
       [".ota-toast", "pop", 1000, 900, 0],
       [".nx-t", "up", 800, 60, 80],
       [".clients-ppl li", "up", 1000, 120, 110],
-      [":is(.adv-go, .feat-copy .btn, .cta-x .btn)", "pop", 1100, 420, 0],
       ['.foot-grid > *', 'up', 1000, 0, 90]
     ];
     var seen = new WeakMap();

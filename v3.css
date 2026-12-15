@@ -1,0 +1,612 @@
+/* MyJurneez website, design round 3 (review of 15 Dec 2026).
+   Loaded after v2.css on every page. What changes here:
+   - everything a size smaller, so each section fits a desktop screen
+   - the eight-point lattice is more visible and used on more sections
+   - shared visual snippets on every page: skylines, the Al Sadu weave, the Riyadh night
+   - scroll-linked motion: things move with the scroll itself, no timed fade-ins
+   Spacing on the 8-point grid. */
+
+:root{
+  --x-pat-dk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23b0821f' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h16M56 36h16M36 0v16M36 56v16'/%3E%3C/g%3E%3C/svg%3E");
+  --star:polygon(50% 0,64% 14%,85% 15%,86% 36%,100% 50%,86% 64%,85% 85%,64% 86%,50% 100%,36% 86%,15% 85%,14% 64%,0 50%,14% 36%,15% 15%,36% 14%);
+}
+
+/* ======================================================================
+   1. Scale: one size down everywhere
+   ====================================================================== */
+main .wrap,.foot .wrap{max-width:1280px}
+.x-sec{padding-block:clamp(64px,7vw,104px)}
+.x-head{max-width:760px}
+.x-sub{margin:0 0 12px;font-size:16px;line-height:24px}
+.x-h{font-size:clamp(30px,3.3vw,46px);line-height:1.08}
+.x-lead{margin-top:16px;font-size:clamp(16px,1.2vw,18px);line-height:1.6}
+.x-acts{margin-top:32px}
+.btn-big{min-height:52px!important;padding:0 28px!important;font-size:16px!important}
+.heroL-t{font-size:clamp(36px,4.6vw,70px)!important}
+.heroL-side p{font-size:18px!important;line-height:28px!important}
+.feat{padding-block:clamp(64px,7vw,104px)!important}
+.feat-copy .display{font-size:clamp(30px,3.3vw,46px)!important}
+.feat-copy .lead{font-size:18px!important;line-height:28px!important}
+.display{font-size:clamp(30px,3.4vw,48px)!important;line-height:1.08!important}
+.xp-hero{padding-block:clamp(120px,11vw,152px) clamp(56px,6vw,88px)}
+.xp-hero h1{font-size:clamp(36px,4.2vw,58px)}
+.cta-x{min-height:min(60svh,560px)}
+.cta-x .wrap{padding-block:clamp(80px,8vw,112px)!important}
+.cta-x h2{font-size:clamp(32px,3.6vw,52px)}
+.cta-x p{font-size:18px;line-height:28px}
+.xs{margin-top:48px}
+.xe{margin-top:48px}
+.xe-item b{font-size:20px;line-height:28px}
+.xe-item span span{font-size:16px}
+.xt-view{margin-top:40px}
+.xt-q blockquote{font-size:clamp(22px,2.2vw,32px)}
+.xt-btn{width:48px;height:48px}
+.xg{margin-top:48px;gap:48px 40px}
+.xg svg{width:48px;height:48px}
+.xg h3{font-size:20px;line-height:28px}
+.xg p{font-size:16px}
+.xl{margin-top:48px}
+.xterms b{font-size:clamp(32px,3.2vw,44px)}
+.xj-route{margin-top:56px}
+.xj-stop h3{font-size:26px;line-height:32px}
+.xj-arch{--arch-h:260px}
+.xj-city{margin-top:80px}
+.x-arch-wrap{max-width:400px}
+.xc-opt h3{font-size:28px;line-height:36px}
+
+/* ======================================================================
+   2. The eight-point lattice: stronger, on more sections, drifts with the scroll
+   ====================================================================== */
+.x-pat::before{opacity:.14;-webkit-mask:linear-gradient(115deg,rgba(0,0,0,.28) 0%,#000 62%);mask:linear-gradient(115deg,rgba(0,0,0,.28) 0%,#000 62%)}
+.x-paper.x-pat::before,.x-sand.x-pat::before{background-image:var(--x-pat-dk);opacity:.15;filter:none}
+html[data-theme=dark] main>section.x-paper.x-pat::before,html[data-theme=dark] main>section.x-sand.x-pat::before{background-image:var(--x-pat);opacity:.11}
+/* a lattice that stays put on the full section (for night sections, under the stars) */
+.x-pat.full::before{-webkit-mask:none;mask:none;opacity:.06}
+
+/* ======================================================================
+   3. Shared snippets: skylines, the night sky, the weave
+   ====================================================================== */
+/* a skyline along a section's bottom edge: <i class="x-sky"> (Riyadh today) or <i class="x-sky her"> (Diriyah mud-brick) */
+.x-sky{position:absolute;left:0;right:0;bottom:0;z-index:-1;height:clamp(64px,8vw,128px);background:currentColor;pointer-events:none;transform-origin:50% 100%;
+  -webkit-mask:url(/assets/sky-riyadh.svg) 50% 100%/auto 100% repeat-x;mask:url(/assets/sky-riyadh.svg) 50% 100%/auto 100% repeat-x}
+.x-sky.her{-webkit-mask-image:url(/assets/sky-heritage.svg);mask-image:url(/assets/sky-heritage.svg)}
+.x-sky.sm{height:clamp(48px,5vw,80px)}
+.x-paper .x-sky{color:#eadcc0}.x-sand .x-sky{color:#e2cfab}
+.x-teal .x-sky{color:#0f4a42}.x-aub .x-sky{color:#3b2249}.x-night .x-sky{color:#16594f}
+html[data-theme=dark] :is(.x-paper,.x-sand) .x-sky{color:#1d2a27}
+html[data-theme=dark] .x-night .x-sky{color:#0a3a33}
+.x-sec.has-sky{padding-bottom:clamp(128px,13vw,208px)}
+/* the night sky: stars and a crescent, for x-night (and teal) sections */
+.x-stars{position:absolute;inset:0 0 35%;z-index:-1;pointer-events:none;opacity:.75;background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#e5bd6a 50%,transparent 51%),radial-gradient(1px 1px at 22% 42%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 38% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 30%,#e5bd6a 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 66% 16%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 38%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 88% 14%,#e5bd6a 50%,transparent 51%),radial-gradient(1px 1px at 6% 56%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 30% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 94% 52%,#fff 50%,transparent 51%)}
+.x-moon{position:absolute;top:clamp(80px,9vw,120px);inset-inline-end:7%;z-index:-1;width:56px;height:56px;border-radius:50%;box-shadow:-13px 10px 0 0 #e5bd6a;transform:rotate(-20deg);opacity:.9;pointer-events:none}
+html[dir=rtl] .x-moon{box-shadow:13px 10px 0 0 #e5bd6a}
+/* the weave at a section edge */
+.x-sadu.edge{position:absolute;left:0;right:0;bottom:0;height:16px;background-size:16px 16px}
+.x-sadu.top{top:0;bottom:auto}
+/* one eight-point star, drawn in gold, as a marker */
+.x-st{display:inline-block;width:14px;height:14px;flex:none;background:var(--x-gold);clip-path:var(--star)}
+/* Arabic word as an ornament above a heading (as on the journey section) */
+.x-ar{display:block;margin:0 0 4px;font-family:'Almarai',system-ui,sans-serif;font-weight:800;font-size:clamp(32px,3.6vw,48px);line-height:1.25;color:var(--x-gold)}
+:is(.x-teal,.x-aub,.x-night) .x-ar{color:var(--x-gold-lt)}
+html[lang=ar] .x-ar{display:none}
+
+/* ======================================================================
+   4. Scroll-linked motion. Things move with the scroll position itself, so there is no waiting
+      state and nothing is ever hidden. Only in browsers that support scroll timelines, and only
+      when the visitor has not asked for less motion.
+   ====================================================================== */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .x-pat::before{animation:xPat linear both;animation-timeline:view()}
+    .x-sky{animation:xSky linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    .x-sadu{animation:xSadu linear both;animation-timeline:view()}
+    .x-band{animation:xBand linear both;animation-timeline:view()}
+    .x-stars{animation:xStars linear both;animation-timeline:view()}
+    .x-moon{animation:xMoon linear both;animation-timeline:view()}
+    .x-arch img,.xj-arch img,.xt-photo img,[data-sx=zoom] img{animation:xZoom linear both;animation-timeline:view()}
+    .x-head{animation:xHead linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    [data-sx=up]{animation:xUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    [data-sx=side]{animation:xSide linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    [data-sx=line]{animation:xLine linear both;animation-timeline:view();animation-range:entry 10% cover 50%}
+    [data-sx=spin]{animation:xSpin linear both;animation-timeline:view()}
+  }
+}
+@keyframes xPat{from{background-position:0 0}to{background-position:0 -216px}}
+@keyframes xSky{from{transform:scaleY(.35)}to{transform:none}}
+@keyframes xSadu{from{background-position:0 0}to{background-position:192px 0}}
+@keyframes xBand{from{background-position:0 0,0 0}to{background-position:128px 0,128px 0}}
+@keyframes xStars{from{transform:translateY(-24px)}to{transform:translateY(40px)}}
+@keyframes xMoon{from{transform:translateY(32px) rotate(-30deg)}to{transform:translateY(-32px) rotate(-10deg)}}
+@keyframes xZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes xHead{from{transform:translateY(40px);opacity:.25}to{transform:none;opacity:1}}
+@keyframes xUp{from{transform:translateY(56px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes xSide{from{transform:translateX(calc(var(--sx,1) * 64px));opacity:.3}to{transform:none;opacity:1}}
+@keyframes xLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes xSpin{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+
+/* ======================================================================
+   5. Header and footer
+   ====================================================================== */
+.hdr .stay-link[aria-current]{color:var(--x-gold-dk)!important}
+.foot-stack{display:grid;gap:24px;align-content:start}
+.foot-stack .foot-h{margin:0}
+@media (min-width:840px){.foot-grid{grid-template-columns:1.3fr 1fr .8fr 1fr 1fr 1.4fr!important;gap:40px 24px!important}}
+@media (min-width:840px) and (max-width:1099px){.foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* ======================================================================
+   6. Landing, business development: four versions to pick from (review switcher, bottom left)
+      d Grid: all four at once.  e Story: titles stay, drawings scroll.  a Tabs: one at a time,
+      moves on by itself.  f Rail: the page scroll moves the steps sideways.
+   ====================================================================== */
+.x-sec{overflow:clip}
+#advisory .x-head{max-width:640px}
+.xs .xs-copy h3{font-size:clamp(24px,2.2vw,30px)}
+.xs .xs-copy p{font-size:16px;line-height:1.6}
+.xs .xs-n{font-size:15px}
+.xs-art .k{max-width:560px}
+/* d, Grid: two by two, a gold cross between the four */
+.xs[data-layout=d] .xs-list{gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.xs[data-layout=d] .xs-step{gap:16px;padding:40px 48px 48px;border-top:0;align-content:start}
+.xs[data-layout=d] .xs-step:nth-child(odd){border-inline-end:1px solid var(--x-line);padding-inline-start:0}
+.xs[data-layout=d] .xs-step:nth-child(even){padding-inline-end:0}
+.xs[data-layout=d] .xs-step:nth-child(-n+2){border-bottom:1px solid var(--x-line);padding-top:0}
+.xs[data-layout=d] .xs-art{order:2}
+.xs[data-layout=d] .xs-copy{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;max-width:none}
+.xs[data-layout=d] .xs-copy p{grid-column:1/-1}
+.xs[data-layout=d] .xs-copy h3{font-size:26px}
+.xs[data-layout=d] .xs-n{font-size:26px;line-height:1;color:var(--x-gold)}
+.xs[data-layout=d] .xs-art .k{max-height:340px}
+@media (max-width:899px){.xs[data-layout=d] .xs-list{grid-template-columns:minmax(0,1fr)}.xs[data-layout=d] .xs-step{padding:32px 0!important;border-inline-end:0!important;border-bottom:1px solid var(--x-line)}}
+/* e, Story: the four titles stay on the left, the drawing for each scrolls past on the right */
+.xs[data-layout=e]{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+.xs-index{display:none}
+.xs[data-layout=e] .xs-index{display:grid;gap:0;position:sticky;top:120px;list-style:none;margin:0;padding:0}
+.xs-index li{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:20px 0;border-top:1px solid var(--x-line);color:var(--x-mut);cursor:pointer}
+.xs-index li:last-child{border-bottom:1px solid var(--x-line)}
+.xs-index li span{font-family:var(--fh);font-weight:700;font-size:15px;line-height:32px;color:inherit}
+.xs-index li b{font-family:var(--fh);font-weight:700;font-size:22px;line-height:32px;color:inherit}
+.xs-index li p{grid-column:2;margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--x-ink2);display:none}
+.xs-index li.is-on{color:var(--x-ink);border-top-color:var(--x-gold)}
+.xs-index li.is-on span{color:var(--x-gold-dk)}
+.xs-index li.is-on p{display:block}
+.xs-index li:hover{color:var(--x-ink)}
+.xs[data-layout=e] .xs-list{display:grid;gap:56px}
+.xs[data-layout=e] .xs-copy{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.xs[data-layout=e] .xs-art{min-height:min(62vh,460px);display:grid;align-items:center}
+@media (max-width:899px){.xs[data-layout=e]{grid-template-columns:minmax(0,1fr)}.xs[data-layout=e] .xs-index{display:none}.xs[data-layout=e] .xs-copy{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}}
+/* a, Tabs: one at a time, with a progress line that moves it on by itself */
+.xs[data-layout=a] .xs-tabs{margin:0 0 40px}
+.xs-tab{position:relative}
+.xs-tab b{font-size:18px!important}
+.xs-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--x-gold);transform-origin:0 50%;transform:scaleX(0)}
+html[dir=rtl] .xs-tab::after{transform-origin:100% 50%}
+.xs[data-auto] .xs-tab[aria-selected=true]{border-bottom-color:var(--x-line)}
+.xs[data-auto] .xs-tab[aria-selected=true]::after{animation:xProg var(--auto,6s) linear both}
+.xs[data-auto].is-paused .xs-tab[aria-selected=true]::after{animation-play-state:paused}
+@keyframes xProg{to{transform:scaleX(1)}}
+.xs[data-layout=a] .xs-step{gap:56px!important;min-height:460px}
+.xs-pause{display:none}
+.xs[data-layout=a] .xs-pause{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:24px;min-height:40px;font-family:var(--fh);font-weight:700;font-size:14px;color:var(--x-aub6)}
+.xs-pause:focus-visible{outline:3px solid var(--x-gold);outline-offset:3px}
+/* f, Rail: the section holds still and the page scroll moves the four steps sideways */
+.xs[data-layout=f]{position:relative}
+.xs[data-layout=f] .xs-list{position:sticky;top:max(96px,calc(50vh - 250px));display:flex;gap:40px;width:max-content;transform:translateX(var(--rail,0px));will-change:transform}
+.xs[data-layout=f] .xs-step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px;align-items:center;width:min(1040px,80vw);padding:40px 48px;border-radius:24px;background:var(--x-sand);box-shadow:inset 0 0 0 1px var(--x-line)}
+.xs[data-layout=f] .xs-step:nth-child(even){background:var(--x-teal9);--x-ink:#fff;--x-ink2:rgba(255,255,255,.8);--k-ink:#fff;--k-mut:rgba(255,255,255,.7);--k-card:#123f39;--k-line:#2a5a53;--k-ground:#0f453d;--k-sand:#16594f;--k-sand2:#1d6b60}
+.xs[data-layout=f] .xs-step:nth-child(even) .xs-n{color:var(--x-gold-lt)}
+.xs[data-layout=f] .xs-n{font-size:48px;line-height:1;color:var(--x-gold)}
+.xs-rail-bar{display:none}
+.xs[data-layout=f] .xs-rail-bar{display:block;position:sticky;top:calc(max(96px,calc(50vh - 250px)) + 560px);height:2px;margin-top:24px;background:var(--x-line)}
+.xs[data-layout=f] .xs-rail-bar i{display:block;height:100%;background:var(--x-gold);transform-origin:0 50%;transform:scaleX(var(--railP,0))}
+@media (max-width:899px){
+  .xs[data-layout=f]{height:auto!important}
+  .xs[data-layout=f] .xs-list{position:static;display:grid;width:auto;transform:none;gap:24px}
+  .xs[data-layout=f] .xs-step{width:auto;grid-template-columns:minmax(0,1fr);padding:32px 24px}
+  .xs[data-layout=f] .xs-rail-bar{display:none}
+}
+
+/* ======================================================================
+   7. The review switcher: pick a version of each section (review copy only)
+   ====================================================================== */
+.x-pick{position:fixed;inset-inline-start:16px;bottom:16px;z-index:95;width:min(320px,calc(100vw - 32px));border-radius:16px;background:#13201e;color:#fff;box-shadow:0 16px 40px -12px rgba(0,0,0,.55);font-family:var(--fh);font-size:13px}
+.x-pick>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 16px;font-weight:700;color:var(--x-gold-lt)}
+.x-pick>button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.x-pick[data-open=false]>button::after{transform:rotate(-135deg)}
+.x-pick[data-open=false] .x-pick-in{display:none}
+.x-pick-in{display:grid;gap:12px;padding:0 16px 16px}
+.x-pick-row{display:grid;gap:6px}
+.x-pick-row>span{font-weight:700;color:rgba(255,255,255,.7)}
+.x-pick-row div{display:flex;flex-wrap:wrap;gap:4px}
+.x-pick-row div button{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;font-weight:700;color:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.x-pick-row div button:hover{background:rgba(255,255,255,.1);color:#fff}
+.x-pick-row div button[aria-pressed=true]{background:var(--x-gold-lt);color:#13201e;box-shadow:none}
+.x-pick button:focus-visible{outline:2px solid var(--x-gold-lt);outline-offset:2px}
+/* ======================================================================
+   8. Landing, ecosystem: a fuller scene (laptop, phone, cards that step out of the screen)
+      and three ways to choose a service. a List, b Tabs, c Around the phone.
+   ====================================================================== */
+.xe-arch{display:none}
+.xe-hint{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-family:var(--fh);font-weight:600;font-size:14px;color:var(--x-gold-lt)}
+.xe-hint svg{width:20px;height:20px}
+.xe-item{position:relative;grid-template-columns:40px minmax(0,1fr) 32px!important;align-items:center!important;border-radius:0 16px 16px 0;padding:20px 16px 20px 20px!important;transition:background-color .2s ease,color .2s ease}
+html[dir=rtl] .xe-item{border-radius:16px 0 0 16px;padding:20px 20px 20px 16px!important}
+.xe-item:hover{background:rgba(255,255,255,.05)}
+.xe-item[aria-selected=true]{background:rgba(229,189,106,.1)}
+.xe-pic{width:40px!important;height:40px!important}
+.xe-go{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);display:grid;place-items:center;transition:background-color .2s ease,box-shadow .2s ease}
+.xe-go::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-1px) rotate(45deg)}
+html[dir=rtl] .xe-go::before{transform:translateX(1px) rotate(-135deg)}
+.xe-item:hover .xe-go{box-shadow:inset 0 0 0 1.5px var(--x-gold-lt)}
+.xe-item[aria-selected=true] .xe-go{background:var(--x-gold-lt);box-shadow:none;color:#13201e}
+/* the progress along the active row while it moves on by itself */
+.xe-item::before{content:"";position:absolute;inset-inline-start:-3px;top:0;bottom:0;width:3px;background:var(--x-gold-lt);transform-origin:50% 0;transform:scaleY(0)}
+.xe-item[aria-selected=true]{border-inline-start-color:rgba(255,255,255,.16)!important}
+.xe-item[aria-selected=true]::before{transform:none}
+.xe[data-auto] .xe-item[aria-selected=true]::before{animation:xProgY var(--auto,5s) linear both}
+.xe[data-auto].is-paused .xe-item[aria-selected=true]::before{animation-play-state:paused}
+@keyframes xProgY{from{transform:scaleY(0)}to{transform:none}}
+/* the scene */
+.xe-stage{position:relative;display:block!important;min-height:560px}
+.xe-laptop{position:absolute;inset-inline-start:0;top:72px;width:min(500px,84%);filter:drop-shadow(0 40px 48px rgba(0,0,0,.45))}
+.xe-laptop .k{width:100%}
+.xe-phone{position:absolute!important;inset-inline-end:16px;top:0;zoom:.86}
+.xe-fls{position:absolute;inset:0;z-index:3;pointer-events:none}
+.xe-fl{position:absolute;display:none;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:16px;background:#fff;color:#13201e;box-shadow:0 24px 40px -16px rgba(0,0,0,.55);font-family:var(--fh);white-space:nowrap}
+.xe-fl.is-on{display:flex;animation:xFl .45s cubic-bezier(.2,.8,.2,1) both}
+.xe-fl.p2.is-on{animation-delay:.12s}
+.xe-fl.p1{top:24px;inset-inline-start:2%}
+.xe-fl.p2{bottom:72px;inset-inline-start:4%}
+.xe-fl b{display:block;font-size:14px;line-height:20px}
+.xe-fl small{display:block;font-family:var(--fb);font-size:12px;line-height:18px;color:#5a6563}
+.xe-fi{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#d6ece6;color:#10594f}
+.xe-fi.g{background:#f6e7c6;color:#7e5714}.xe-fi.a{background:#eadcf2;color:#5b2d74}
+.xe-fi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xe-fl.ph img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+html[data-theme=dark] .xe-fl{background:#1c2725;color:#f4eee3}
+html[data-theme=dark] .xe-fl small{color:#b3aa9a}
+@keyframes xFl{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.xe-fl.is-on{animation:none}}
+.xe-cap{display:none}
+/* b, Tabs: four tabs across the top, the scene wide underneath */
+.xe[data-v=b]{grid-template-columns:minmax(0,1fr);gap:32px}
+.xe[data-v=b] .xe-hint{justify-content:center}
+.xe[data-v=b] .xe-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.xe[data-v=b] .xe-item{grid-template-columns:32px minmax(0,1fr)!important;gap:12px;padding:14px 16px!important;border:0!important;border-radius:14px!important}
+.xe[data-v=b] .xe-item span span,.xe[data-v=b] .xe-go{display:none}
+.xe[data-v=b] .xe-item b{font-size:17px;line-height:24px}
+.xe[data-v=b] .xe-pic{width:32px!important;height:32px!important}
+.xe[data-v=b] .xe-item[aria-selected=true]{background:var(--x-gold-lt);color:#13201e}
+.xe[data-v=b] .xe-item[aria-selected=true] .xe-pic{color:#13201e;opacity:1}
+.xe[data-v=b] .xe-item::before{inset:auto 14px 4px;width:auto;height:3px;background:#13201e;opacity:.5;transform-origin:0 50%;transform:scaleX(0)}
+.xe[data-v=b] .xe-item[aria-selected=true]::before{transform:none;opacity:0}
+.xe[data-v=b][data-auto] .xe-item[aria-selected=true]::before{opacity:.5;animation-name:xProg}
+.xe[data-v=b] .xe-cap{display:block;margin:0 auto;max-width:56ch;text-align:center;font-size:17px;line-height:1.6;color:rgba(255,255,255,.82);min-height:2lh}
+.xe[data-v=b] .xe-stage{width:100%;max-width:980px;margin-inline:auto;min-height:560px}
+.xe[data-v=b] .xe-laptop{width:640px;inset-inline-start:0;top:56px}
+.xe[data-v=b] .xe-phone{inset-inline-end:40px}
+.xe[data-v=b] .xe-fl.p1{inset-inline-start:auto;inset-inline-end:300px;top:8px}
+.xe[data-v=b] .xe-fl.p2{inset-inline-start:auto;inset-inline-end:-8px;bottom:56px}
+/* c, Around the phone: four choices around the device, each tied to it by a line */
+.xe[data-v=c]{display:block;position:relative}
+.xe[data-v=c] .xe-hint{justify-content:center;margin-bottom:24px}
+.xe[data-v=c] .xe-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:min(460px,40%);row-gap:32px;min-height:560px;align-content:center}
+.xe[data-v=c] .xe-item{grid-template-columns:40px minmax(0,1fr)!important;border:0!important;border-radius:20px!important;padding:24px!important;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.xe[data-v=c] .xe-go{display:none}
+.xe[data-v=c] .xe-item[aria-selected=true]{background:rgba(229,189,106,.12);box-shadow:inset 0 0 0 2px var(--x-gold-lt)}
+.xe[data-v=c] .xe-item::before{top:50%;bottom:auto;width:48px;height:2px;transform:none;background:rgba(229,189,106,.3);inset-inline-start:auto;inset-inline-end:-50px}
+.xe[data-v=c] .xe-item:nth-child(even)::before{inset-inline-end:auto;inset-inline-start:-50px}
+.xe[data-v=c] .xe-item[aria-selected=true]::before{background:var(--x-gold-lt);animation:none}
+.xe[data-v=c] .xe-stage{position:absolute;left:50%;bottom:0;width:min(460px,40%);transform:translateX(-50%);min-height:560px;pointer-events:none}
+.xe[data-v=c] .xe-stage>*{pointer-events:auto}
+.xe[data-v=c] .xe-laptop{display:none}
+.xe[data-v=c] .xe-phone{inset-inline-end:auto;left:50%;margin-left:-129px}
+.xe[data-v=c] .xe-fl.p1{inset-inline-start:-24px;top:72px}
+.xe[data-v=c] .xe-fl.p2{inset-inline-start:auto;inset-inline-end:-24px;bottom:72px}
+@media (max-width:999px){
+  .xe[data-v] {display:grid;grid-template-columns:minmax(0,1fr)}
+  .xe[data-v] .xe-list{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;column-gap:0}
+  .xe[data-v] .xe-stage{position:relative;left:auto;transform:none;width:100%;min-height:560px}
+  .xe-laptop{display:none}
+  .xe-phone{left:50%!important;inset-inline-end:auto!important;margin-left:-129px}
+  html[dir=rtl] .xe-phone{margin-left:0;margin-right:-129px;right:50%;left:auto!important}
+  .xe-fl.p1{inset-inline-start:0!important;inset-inline-end:auto!important;top:16px!important}
+  .xe-fl.p2{inset-inline-start:auto!important;inset-inline-end:0!important;bottom:24px!important}
+  .xe[data-v=b] .xe-item span span{display:block}
+  .xe-item::before{display:none}
+}
+/* ======================================================================
+   9. Landing, numbers: three versions. a Arches, b Night skyline, c Weave
+   ====================================================================== */
+[data-alt][hidden]{display:none!important}
+.xn-src{text-align:center;margin-top:40px!important}
+/* a: four arches, each filled to its figure */
+.xna-row{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.xna-row li{display:grid;justify-items:center;text-align:center;align-content:start}
+.xna-arch{width:min(176px,100%)!important}
+.k .xna-bg{fill:var(--k-sand)}
+.k .xna-edge{fill:none;stroke:var(--x-gold);stroke-width:2.5}
+.xna-n{margin:24px 0 0;font-family:var(--fh);font-weight:700;font-size:clamp(32px,3.2vw,44px);line-height:1;letter-spacing:-.03em;color:var(--x-teal7)}
+html[data-theme=dark] .xna-n{color:#79beb0}
+.xna-k{margin:8px 0 0;font-family:var(--fh);font-weight:700;font-size:18px;line-height:26px;color:var(--x-ink)}
+.xna-s{margin:2px 0 0;font-size:15px;line-height:22px;color:var(--x-mut)}
+@media (max-width:899px){.xna-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}}
+/* b: the Riyadh night; each lit window is 50 nights */
+.xnb-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:64px;align-items:end;margin-top:48px}
+.xnb-big{margin:0;font-family:var(--fh);font-weight:700;font-size:clamp(80px,9vw,128px);line-height:.9;letter-spacing:-.05em;color:var(--x-gold-lt)}
+.xnb-k{margin:12px 0 0;font-family:var(--fh);font-weight:700;font-size:22px;line-height:30px;color:#fff}
+.xnb-bars{display:grid;gap:16px;margin-top:32px}
+.xnb-bars p{display:grid;grid-template-columns:132px minmax(0,1fr) 44px;align-items:center;gap:16px;margin:0;font-size:15px;line-height:22px;color:rgba(255,255,255,.85)}
+.xnb-bars p>i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.xnb-bars p>i>i{display:block;height:100%;width:calc(var(--w) * 100%);background:var(--x-gold-lt);border-radius:inherit;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.v2js .anim:not(.play) .xnb-bars p>i>i{width:0}
+.xnb-bars .dim>i>i{background:var(--x-aub2)}
+.xnb-bars b{font-family:var(--fh);font-size:16px;color:#fff}
+.xnb-city{margin:0}
+.xnb-sky{display:block;width:100%;height:auto}
+.xnb-sky .bld{fill:#14514a}
+.xnb-sky .off{fill:rgba(255,255,255,.07)}
+.xnb-sky .on{fill:#e5bd6a}
+.xnb-city figcaption{display:flex;align-items:baseline;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(229,189,106,.35)}
+.xnb-city figcaption b{font-family:var(--fh);font-weight:700;font-size:40px;line-height:1;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.xnb-city figcaption>span{font-size:15px;line-height:22px;color:rgba(255,255,255,.78)}
+.xnb-row{list-style:none;margin:48px 0 0;padding:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;border-top:1px solid rgba(255,255,255,.14)}
+.xnb-row li{display:grid;grid-template-columns:120px auto minmax(0,1fr);gap:20px;align-items:center}
+.xnb-row svg{width:120px;height:48px}
+.xnb-row b{font-family:var(--fh);font-weight:700;font-size:36px;line-height:1;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.xnb-row li>span{font-size:15px;line-height:22px;color:rgba(255,255,255,.78)}
+.xnb .x-moon{top:96px}
+@media (max-width:899px){.xnb-grid{grid-template-columns:minmax(0,1fr);gap:40px}.xnb-row{grid-template-columns:minmax(0,1fr)}.xnb-row li{grid-template-columns:80px auto minmax(0,1fr)}.xnb-row svg{width:80px}}
+/* c: the weave, a hundred diamonds for a hundred nights */
+.xnc-waf{display:grid;grid-template-columns:auto minmax(0,440px);gap:64px;align-items:center;justify-content:center;margin-top:48px}
+.xnc-grid{display:grid;grid-template-columns:repeat(10,22px);gap:6px}
+.xnc-grid i{width:22px;height:22px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--x-line)}
+.xnc-grid i.t{background:var(--x-teal)}
+.xnc-grid i.g{background:var(--x-gold)}
+.xnc-big{margin:0;font-family:var(--fh);font-weight:700;font-size:clamp(80px,8vw,120px);line-height:.9;letter-spacing:-.05em;color:var(--x-teal7)}
+html[data-theme=dark] .xnc-big{color:#79beb0}
+.xnc-k{margin:12px 0 0;font-family:var(--fh);font-weight:700;font-size:22px;line-height:30px;color:var(--x-ink)}
+.xnc-key{display:grid;gap:8px;margin:24px 0 0;font-size:15px;line-height:22px;color:var(--x-ink2)}
+.xnc-key i{display:inline-block;width:14px;height:14px;margin-inline-end:10px;vertical-align:-2px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.xnc-key i.t{background:var(--x-teal)}.xnc-key i.g{background:var(--x-gold)}
+.xnc-row{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.xnc-row li{display:grid;gap:8px;align-content:start}
+.xnc-row b{font-family:var(--fh);font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-.03em;color:var(--x-ink)}
+.xnc-row li>span{font-size:15px;line-height:22px;color:var(--x-ink2)}
+.xnc-row .x-sadu{order:-1;height:12px;background-size:12px 12px;margin-bottom:16px}
+@media (prefers-reduced-motion:no-preference){
+  .v2js .xnc-waf.anim:not(.play) .xnc-grid i{transform:scale(0)}
+  .xnc-grid i{transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+  .xnc-grid i:nth-child(10n+1){transition-delay:.05s}.xnc-grid i:nth-child(10n+2){transition-delay:.1s}.xnc-grid i:nth-child(10n+3){transition-delay:.15s}.xnc-grid i:nth-child(10n+4){transition-delay:.2s}.xnc-grid i:nth-child(10n+5){transition-delay:.25s}
+  .xnc-grid i:nth-child(10n+6){transition-delay:.3s}.xnc-grid i:nth-child(10n+7){transition-delay:.35s}.xnc-grid i:nth-child(10n+8){transition-delay:.4s}.xnc-grid i:nth-child(10n+9){transition-delay:.45s}.xnc-grid i:nth-child(10n){transition-delay:.5s}
+}
+@media (max-width:899px){.xnc-waf{grid-template-columns:minmax(0,1fr);gap:32px;justify-items:start}.xnc-row{grid-template-columns:minmax(0,1fr)}.xnc-grid{grid-template-columns:repeat(10,18px)}.xnc-grid i{width:18px;height:18px}}
+
+/* ======================================================================
+   10. Landing, testimonials: moves on by itself, with a pause button
+   ====================================================================== */
+.xt-play{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--x-ink2)}
+.xt-play:hover{color:var(--x-ink);background:rgba(19,32,30,.06)}
+.xt-play:focus-visible{outline:3px solid var(--x-gold);outline-offset:3px}
+.xt-play svg{width:20px;height:20px}
+.xt-dots button[aria-current=true]::before{background:linear-gradient(90deg,var(--x-gold) 50%,var(--x-line) 50%) 100% 0/200% 100%}
+.xt[data-auto] .xt-dots button[aria-current=true]::before{animation:xDot var(--auto,7s) linear both}
+.xt[data-auto].is-paused .xt-dots button[aria-current=true]::before{animation-play-state:paused}
+@keyframes xDot{from{background-position:100% 0}to{background-position:0 0}}
+html[dir=rtl] .xt-dots button[aria-current=true]::before{background:linear-gradient(270deg,var(--x-gold) 50%,var(--x-line) 50%) 0 0/200% 100%}
+@keyframes xDotR{from{background-position:0 0}to{background-position:100% 0}}
+html[dir=rtl] .xt[data-auto] .xt-dots button[aria-current=true]::before{animation-name:xDotR}
+.xt-slide{padding-inline:14px!important}
+
+/* ======================================================================
+   11. Service pages: why you need it, what we do, how we do it, then the call to action
+   ====================================================================== */
+.sv-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
+.sv-split.rev>:first-child{order:2}
+.sv-keys{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
+.sv-keys li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:20px 0;border-top:1px solid var(--x-line)}
+.sv-keys li:last-child{border-bottom:1px solid var(--x-line)}
+.sv-keys .x-st{grid-row:span 2;margin-top:6px}
+.sv-keys b{font-family:var(--fh);font-weight:700;font-size:20px;line-height:28px;color:var(--x-ink)}
+.sv-keys span{font-size:16px;line-height:24px;color:var(--x-ink2)}
+:is(.x-teal,.x-aub,.x-night) .sv-keys li{border-color:rgba(255,255,255,.16)}
+:is(.x-teal,.x-aub,.x-night) .sv-keys .x-st{background:var(--x-gold-lt)}
+.sv-art{margin:0}
+.sv-art .k{max-width:620px;margin-inline:auto}
+/* what we do: pillars, each a drawing, a title and the work as keywords */
+.sv-pillars{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:48px 40px;counter-reset:pl}
+.sv-pillars>li{display:grid;gap:12px;align-content:start;padding-top:24px;border-top:2px solid var(--x-gold)}
+.sv-pillars>li>svg{width:48px;height:48px;color:var(--x-gold-dk)}
+:is(.x-teal,.x-aub,.x-night) .sv-pillars>li{border-top-color:var(--x-gold-lt)}
+:is(.x-teal,.x-aub,.x-night) .sv-pillars>li>svg{color:var(--x-gold-lt)}
+.sv-pillars h3{margin:0;font-family:var(--fh);font-weight:700;font-size:22px;line-height:30px;color:var(--x-ink)}
+.sv-pillars h3::before{counter-increment:pl;content:"0" counter(pl);display:block;margin-bottom:4px;font-size:14px;line-height:20px;letter-spacing:.04em;color:var(--x-gold-dk)}
+:is(.x-teal,.x-aub,.x-night) .sv-pillars h3::before{color:var(--x-gold-lt)}
+.sv-pillars ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.sv-pillars ul li{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:22px;color:var(--x-ink2)}
+.sv-pillars ul li::before{content:"";flex:none;width:7px;height:7px;background:var(--x-gold);transform:translateY(-1px) rotate(45deg)}
+:is(.x-teal,.x-aub,.x-night) .sv-pillars ul li{color:rgba(255,255,255,.8)}
+:is(.x-teal,.x-aub,.x-night) .sv-pillars ul li::before{background:var(--x-gold-lt)}
+@media (max-width:1099px){.sv-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.sv-pillars{grid-template-columns:minmax(0,1fr)}}
+/* how we do it: a gold route under the Riyadh night */
+.sv-route{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:32px;position:relative}
+.sv-route::before{content:"";position:absolute;left:14px;right:14px;top:14px;height:2px;background:linear-gradient(90deg,var(--x-gold-lt),var(--x-gold));transform-origin:0 50%}
+html[dir=rtl] .sv-route::before{transform-origin:100% 50%}
+.sv-route li{position:relative;display:grid;gap:8px;align-content:start}
+.sv-route li::before{content:"";width:28px;height:28px;margin-bottom:16px;background:var(--x-gold-lt);clip-path:var(--star)}
+.sv-route li:first-child::before{box-shadow:0 0 0 6px rgba(229,189,106,.2)}
+.sv-route span{font-family:var(--fh);font-weight:700;font-size:14px;line-height:20px;color:var(--x-gold-lt)}
+.sv-route h3{margin:0;font-family:var(--fh);font-weight:700;font-size:22px;line-height:30px;color:#fff}
+.sv-route p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.76)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .sv-route::before{animation:xLine linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+}}
+@media (max-width:899px){.sv-route{grid-template-columns:minmax(0,1fr);padding-inline-start:48px}.sv-route::before{left:13px;right:auto;top:0;bottom:0;width:2px;height:auto}html[dir=rtl] .sv-route::before{left:auto;right:13px}.sv-route li::before{position:absolute;inset-inline-start:-48px;top:0}}
+.sv-terms{list-style:none;margin:64px 0 0;padding:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid rgba(229,189,106,.35)}
+.sv-terms b{display:block;font-family:var(--fh);font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.sv-terms span{display:block;margin-top:6px;font-size:15px;line-height:22px;color:rgba(255,255,255,.76)}
+@media (max-width:699px){.sv-terms{grid-template-columns:minmax(0,1fr)}}
+/* why: one apartment among thousands */
+.sv-field{position:relative;aspect-ratio:5/4;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--x-teal9);box-shadow:0 0 0 2px var(--x-gold),0 0 0 12px rgba(201,150,47,.14)}
+.sv-field::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.28) 1.6px,transparent 2px) 0 0/18px 18px}
+.sv-field b{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;background:var(--x-gold-lt);clip-path:var(--star)}
+.sv-field i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-shadow:0 0 0 2px var(--x-gold-lt)}
+@media (prefers-reduced-motion:no-preference){.sv-field i{animation:kPulse 2.4s ease-out infinite}}
+.sv-field p{position:absolute;left:0;right:0;bottom:32px;margin:0;text-align:center;font-family:var(--fh);color:#fff}
+.sv-field p strong{display:block;font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.03em;color:var(--x-gold-lt)}
+.sv-field p span{display:block;margin-top:8px;font-size:15px;color:rgba(255,255,255,.8)}
+.sv-field em{position:absolute;left:50%;top:calc(50% - 56px);transform:translateX(-50%);font-style:normal;font-family:var(--fh);font-weight:700;font-size:14px;color:#fff;white-space:nowrap}
+@media (max-width:899px){.sv-split{grid-template-columns:minmax(0,1fr);gap:48px}.sv-split.rev>:first-child{order:0}}
+/* ======================================================================
+   12. About us: its own identity in the same language. Night, arches, stars and the weave.
+   ====================================================================== */
+.ab-hero{min-height:min(88svh,780px);display:flex;align-items:center;padding-block:144px 160px!important}
+.ab-hero .wrap{position:relative;width:100%}
+.ab-word{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);margin:0;font-family:'Almarai',system-ui,sans-serif;font-weight:800;font-size:clamp(140px,20vw,300px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(229,189,106,.4);pointer-events:none;z-index:-1}
+html[lang=ar] .ab-word{opacity:.5}
+.ab-hero h1{margin:0;max-width:12ch;font-family:var(--fh);font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.ab-hero h1 em{font-style:normal;color:var(--x-gold-lt)}
+.ab-hero .x-lead{max-width:44ch}
+.ab-cue{display:inline-flex;align-items:center;gap:12px;margin-top:48px;font-family:var(--fh);font-weight:600;font-size:14px;color:rgba(255,255,255,.7)}
+.ab-cue i{width:1px;height:40px;background:linear-gradient(var(--x-gold-lt),transparent)}
+@media (prefers-reduced-motion:no-preference){.ab-cue i{animation:abCue 2s ease-in-out infinite;transform-origin:top}}
+@keyframes abCue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .ab-word{animation:abWord linear both;animation-timeline:view()}
+}}
+@keyframes abWord{from{transform:translateY(-50%) translateX(0)}to{transform:translateY(-50%) translateX(calc(var(--sx,1) * -160px))}}
+html[dir=rtl] .ab-word{--sx:-1}
+/* why we started: one statement, large */
+.ab-story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px;align-items:center}
+.ab-big{margin:0;font-family:var(--fh);font-weight:600;font-size:clamp(24px,2.6vw,36px);line-height:1.35;letter-spacing:-.02em;color:var(--x-ink);text-wrap:pretty}
+.ab-big mark{background:none;color:var(--x-teal7);box-shadow:inset 0 -.32em 0 rgba(229,189,106,.45)}
+html[data-theme=dark] .ab-big mark{color:#79beb0}
+.ab-sign{display:flex;align-items:center;gap:16px;margin-top:32px;font-family:var(--fh);font-weight:700;color:var(--x-ink2)}
+.ab-sign .x-st{width:20px;height:20px}
+@media (max-width:899px){.ab-story{grid-template-columns:minmax(0,1fr);gap:48px}}
+/* mission, promise, vision: two arches and the star between them */
+.ab-mv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:40px;align-items:center;margin-top:56px}
+.ab-arch{position:relative;isolation:isolate;overflow:hidden;min-height:440px;border-radius:999px 999px 24px 24px;padding:56px 40px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;color:#fff;box-shadow:0 0 0 2px var(--x-gold),0 0 0 10px rgba(201,150,47,.14)}
+.ab-arch.m{background:var(--x-teal9)}.ab-arch.v{background:var(--x-aub)}
+.ab-arch::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--x-pat) 0 0/56px 56px;opacity:.14;-webkit-mask:linear-gradient(180deg,#000,transparent 75%);mask:linear-gradient(180deg,#000,transparent 75%)}
+.ab-arch span{font-family:var(--fh);font-weight:700;font-size:16px;color:var(--x-gold-lt)}
+.ab-arch p{margin:0;font-family:var(--fh);font-weight:600;font-size:clamp(22px,2.2vw,30px);line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+.ab-arch .ab-ar{position:absolute;top:72px;left:0;right:0;text-align:center;font-family:'Almarai',system-ui,sans-serif;font-weight:800;font-size:44px;color:rgba(229,189,106,.85)}
+html[lang=ar] .ab-arch .ab-ar{display:none}
+.ab-star{display:grid;place-items:center;width:180px;height:180px;background:var(--x-gold);clip-path:var(--star);text-align:center;padding:36px;font-family:var(--fh);font-weight:700;font-size:16px;line-height:1.3;color:#13201e}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.ab-star{animation:xSpin linear both;animation-timeline:view()}.ab-star b{display:block;animation:abUnspin linear both;animation-timeline:view()}}}
+@keyframes abUnspin{from{transform:rotate(40deg)}to{transform:rotate(-40deg)}}
+@media (max-width:999px){.ab-mv{grid-template-columns:minmax(0,1fr);justify-items:center}.ab-arch{width:100%;max-width:420px;min-height:380px}}
+/* leadership */
+.ab-team{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.ab-team li{display:grid;gap:4px;align-content:start}
+.ab-team figure{position:relative;margin:0 0 20px;aspect-ratio:3/4;border-radius:999px 999px 16px 16px;overflow:hidden;background:var(--k-sand);box-shadow:0 0 0 1px var(--x-line);transition:box-shadow .3s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.ab-team img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.02);transition:filter .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ab-team li:hover figure{transform:translateY(-6px);box-shadow:0 0 0 2px var(--x-gold),0 0 0 10px rgba(201,150,47,.16)}
+.ab-team li:hover img{filter:none;transform:scale(1.04)}
+.ab-team figure::after{content:"";position:absolute;left:50%;bottom:16px;width:22px;height:22px;margin-left:-11px;background:var(--x-gold-lt);clip-path:var(--star);opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .4s cubic-bezier(.3,1.4,.5,1)}
+.ab-team li:hover figure::after{opacity:1;transform:none}
+.ab-team h3{margin:0;font-family:var(--fh);font-weight:700;font-size:20px;line-height:28px;color:#fff}
+.ab-team p{margin:0;font-size:15px;line-height:22px;color:var(--x-gold-lt)}
+.ab-team .ab-ph{font-size:13px;color:rgba(255,255,255,.55)}
+@media (max-width:999px){.ab-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* clients */
+.ab-clients{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 40px;margin:48px 0 0;padding:0;list-style:none}
+.ab-clients li{display:flex;align-items:center;gap:40px;font-family:var(--fh);font-weight:700;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;color:var(--x-ink)}
+.ab-clients li+li::before{content:"";width:18px;height:18px;background:var(--x-gold);clip-path:var(--star)}
+.ab-kinds{list-style:none;margin:56px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:960px;text-align:center}
+.ab-kinds svg{width:48px;height:48px;color:var(--x-gold-dk)}
+.ab-kinds b{display:block;margin-top:12px;font-family:var(--fh);font-size:20px;color:var(--x-ink)}
+.ab-kinds span{display:block;margin-top:4px;font-size:15px;color:var(--x-ink2)}
+.ab-figs{display:flex;justify-content:center;gap:64px;margin-top:56px;padding-top:40px;border-top:1px solid var(--x-line)}
+.ab-figs p{margin:0;text-align:center}
+.ab-figs b{display:block;font-family:var(--fh);font-weight:700;font-size:48px;line-height:1;letter-spacing:-.03em;color:var(--x-teal7)}
+html[data-theme=dark] .ab-figs b{color:#79beb0}
+.ab-figs span{display:block;margin-top:8px;font-size:15px;color:var(--x-ink2)}
+@media (max-width:699px){.ab-kinds{grid-template-columns:minmax(0,1fr)}.ab-figs{gap:32px}}
+/* journey: a gold thread that draws itself as you scroll */
+.ab-time{list-style:none;position:relative;margin:56px auto 0;padding:0;max-width:960px}
+.ab-time::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(229,189,106,.2)}
+.ab-time::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--x-gold-lt),var(--x-gold));transform-origin:50% 0}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.ab-time::after{animation:abLine linear both;animation-timeline:view();animation-range:entry 30% exit 60%}}}
+@keyframes abLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ab-time li{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;padding:32px 0}
+.ab-time li::before{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;background:var(--x-gold-lt);clip-path:var(--star);z-index:1}
+.ab-time li.next::before{background:#1e5a51;box-shadow:inset 0 0 0 2px var(--x-gold-lt)}
+.ab-time .t{text-align:end}
+.ab-time li:nth-child(even) .t{order:2;text-align:start}
+.ab-time span{display:block;font-family:var(--fh);font-weight:700;font-size:14px;color:var(--x-gold-lt)}
+.ab-time h3{margin:4px 0 0;font-family:var(--fh);font-weight:700;font-size:26px;line-height:32px;color:#fff}
+.ab-time p{margin:6px 0 0;font-size:15px;line-height:22px;color:rgba(255,255,255,.76)}
+.ab-time figure{margin:0;width:180px;aspect-ratio:1;border-radius:999px 999px 12px 12px;overflow:hidden;box-shadow:0 0 0 2px rgba(229,189,106,.5)}
+.ab-time li:nth-child(even) figure{justify-self:end}
+.ab-time figure img{width:100%;height:100%;object-fit:cover}
+@media (max-width:799px){.ab-time::before,.ab-time::after{left:14px}.ab-time li{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline-start:56px}.ab-time li::before{left:14px;top:40px}.ab-time .t,.ab-time li:nth-child(even) .t{order:0;text-align:start}.ab-time figure,.ab-time li:nth-child(even) figure{justify-self:start;width:120px}}
+html[dir=rtl] .ab-time li::before{left:auto;right:50%;margin:-14px -14px 0 0}
+/* ======================================================================
+   13. Contact: two doors under the Riyadh night; the direct line below
+   ====================================================================== */
+.xc3{padding-top:clamp(128px,12vw,168px)!important;padding-bottom:clamp(160px,15vw,232px)!important}
+.xc3 .xc-opts{margin-top:48px;gap:56px}
+.xc3 .x-arch{box-shadow:0 0 0 2px var(--x-gold-lt),0 0 0 12px rgba(229,189,106,.14),0 40px 60px -30px rgba(0,0,0,.7)}
+.xc3 .x-arch img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.xc3 .xc-opt:hover .x-arch img{transform:scale(1.05)}
+.xc3 .xc-opt>p:not(.x-sub){color:rgba(255,255,255,.8)!important;margin:0;font-size:17px}
+.xc3 .x-sub{margin:0}
+.xc-cta{display:inline-flex;align-items:center;gap:12px;margin:0;font-family:var(--fh);font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.2;letter-spacing:-.02em;color:#fff;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:8px;text-decoration-thickness:2px;transition:text-decoration-color .2s ease,color .2s ease}
+.xc-cta svg{width:28px;height:28px;color:var(--x-gold-lt);transition:transform .25s ease}
+.xc-opt:hover .xc-cta,.xc-opt:focus-visible .xc-cta{color:var(--x-gold-lt);text-decoration-color:currentColor}
+.xc-opt:hover .xc-cta svg{transform:translateX(6px)}
+html[dir=rtl] .xc-opt:hover .xc-cta svg{transform:scaleX(-1) translateX(6px)}
+.xc3 .x-arch{aspect-ratio:4/3.2}
+.xc-direct{margin-top:40px!important}
+/* ======================================================================
+   14. Talk to sales and Guest enquiries: the Riyadh night around a calm, cream form
+   ====================================================================== */
+.fp.xf3{position:relative;isolation:isolate;overflow:clip;padding:clamp(120px,11vw,152px) 0 clamp(160px,15vw,232px)!important;background:linear-gradient(180deg,#041814 0%,#082c27 55%,#0b3630 100%)!important;color:#fff}
+.fp.xf3.xf-guest{background:linear-gradient(180deg,#120818 0%,#24112f 55%,#2a1736 100%)!important}
+.xf-guest .x-sky{color:#3b2249}
+.fp.xf3 .fp-grid{align-items:center;gap:72px}
+@media (min-width:1000px){.fp.xf3 .fp-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.xf3-side{display:grid;gap:24px;align-content:center;order:2}
+@media (min-width:1000px){.xf3-side{order:0;position:sticky;top:120px}}
+.xf3-side .x-arch{aspect-ratio:4/3.6;max-width:440px;box-shadow:0 0 0 2px var(--x-gold-lt),0 0 0 12px rgba(229,189,106,.14),0 40px 60px -30px rgba(0,0,0,.7)}
+.xf3-side h2{margin:8px 0 0;font-family:var(--fh);font-weight:700;font-size:clamp(28px,2.8vw,40px);line-height:1.15;letter-spacing:-.03em;color:#fff}
+.xf3-side .xf-steps{margin:0;max-width:440px}
+.xf3-side .xf-urgent{max-width:440px;margin:0}
+.fp.xf3 .fp-main{background:var(--x-paper);color:var(--x-ink);border-radius:28px;padding:clamp(32px,4vw,56px);gap:28px;box-shadow:0 0 0 1px rgba(229,189,106,.35),0 48px 80px -40px rgba(0,0,0,.7);position:relative}
+.fp.xf3 .fp-main::before{content:"";position:absolute;left:32px;right:32px;top:0;height:4px;border-radius:0 0 4px 4px;background:conic-gradient(from 45deg at 50% 50%,var(--x-aub6) 0 25%,var(--x-gold) 0 50%,var(--x-aub6) 0 75%,var(--x-teal) 0) 0 0/8px 8px}
+.fp.xf3 .fp-head h1{font-size:clamp(30px,3.2vw,44px);color:var(--x-ink)}
+.fp.xf3 .fp-head .lead{margin:0;font-size:16px;color:var(--x-ink2)}
+.fp.xf3 .fp-head{gap:8px}
+.fp.xf3 .x-sub{color:var(--x-gold-dk)}
+html[data-theme=dark] .fp.xf3 .fp-main{background:#131c1b}
+/* Submit: a clear change on hover, a deeper shade, a lift and a gold ring */
+.fp-form button[type=submit],.cf-acts [data-yes]{transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease!important}
+.fp-form .btn-primary[type=submit]:hover,.fp-form .btn-primary[type=submit]:focus-visible,.cf-acts .btn-primary[data-yes]:hover{background:#0b3630!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 0 0 3px var(--x-gold-lt),0 16px 28px -12px rgba(11,54,48,.7)!important}
+.fp-form .btn-secondary[type=submit]{background:var(--x-aub6)!important;color:#fff!important;box-shadow:none!important}
+.fp-form .btn-secondary[type=submit]:hover,.fp-form .btn-secondary[type=submit]:focus-visible,.xf-guest .cf-acts [data-yes]:hover{background:#2a1736!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 0 0 3px var(--x-gold-lt),0 16px 28px -12px rgba(42,23,54,.7)!important}
+.fp-form .btn:active{transform:none}
+/* ======================================================================
+   15. Accessibility and visibility pass (QA, 15 Dec 2026)
+   Every fix below brings text to at least WCAG AA contrast in both modes.
+   ====================================================================== */
+/* the current page in the menu: light teal in dark mode (was dark teal on near-black) */
+html[data-theme=dark] .hdr .navlink:is([aria-current=page],.current){color:#79beb0!important}
+/* text links on the photo CTA band are gold, like on every other dark section */
+.cta-x .x-link{color:var(--x-gold-lt)}
+/* hint text and placeholders in forms, dark mode */
+html[data-theme=dark] .ct-req{color:#a9a091}
+html[data-theme=dark] .sel-v.is-ph{color:#9aa3a0}
+/* the lavender Submit button in dark mode takes dark text; hover goes lighter, not darker */
+html[data-theme=dark] .fp-form .btn-secondary[type=submit]{color:#1b0d25!important}
+html[data-theme=dark] .fp-form .btn-secondary[type=submit]:is(:hover,:focus-visible),html[data-theme=dark] .xf-guest .cf-acts [data-yes]:hover{background:#e6cff2!important;color:#1b0d25!important}
+html[data-theme=dark] .xt-btn:hover{color:#1b0d25}
+/* the gold star on About keeps dark text in both modes */
+.ab-star,.ab-star b{color:#13201e!important}/* the welcome splash (first visit only) is not covered by the floating contact button */
+html.hv-intro:has(#hv-intro) .contact-fab{visibility:hidden}
