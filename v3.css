@@ -827,3 +827,15 @@ main>.x-sec:has([data-hub]){padding-block:clamp(64px,6vw,88px)}
   html[dir=rtl] #advisory.xs-pinned .xs-art .k{max-height:46vh}
   html[dir=rtl] #advisory.xs-pinned .xs-index li{padding-block:clamp(8px,1.4vh,14px)}
 }
+/* business development (17 Dec): drawings a touch larger, allowed to reach a little past the titles' height so nothing below moves,
+   and a soft clearing in the page colour behind them so the pattern never runs through the drawing or its labels */
+@media (min-width:900px) and (min-height:600px){
+  #advisory.xs-pinned .xs-art .k{max-height:min(54vh,500px);max-width:640px}
+  #advisory.xs-pinned .xs-list{position:relative;margin-block:-24px}
+  #advisory.xs-pinned .xs-list::before{content:"";position:absolute;inset:-12% -10%;z-index:0;pointer-events:none;
+    background:radial-gradient(closest-side,var(--x-paper) 58%,transparent)}
+  #advisory.xs-pinned .xs-step{position:relative;z-index:1}
+}
+@media (min-width:900px) and (min-height:600px) and (max-height:800px){
+  html[dir=rtl] #advisory.xs-pinned .xs-art .k{max-height:50vh}
+}
