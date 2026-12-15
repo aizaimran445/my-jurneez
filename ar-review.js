@@ -544,5 +544,12 @@ Object.assign(window.MJ_AR, {
 "Animations stay still when your device asks for reduced motion.": "تتوقف الحركة عندما يطلب جهازك تقليل الحركة.",
 "If something on our website is hard to use, please tell us at": "إذا وجدت صعوبة في استخدام أي جزء من موقعنا، فأخبرنا على",
 "or call": "أو اتصل على",
-". We will reply within one working day.": ". وسنرد عليك خلال يوم عمل واحد."
+". We will reply within one working day.": ". وسنرد عليك خلال يوم عمل واحد.",
+/* rental management: the platform section (16 Dec). Draft, for native review */
+"One platform for every part of the stay.": "منصة واحدة لكل جوانب الإقامة.",
+"You, our operations team, our cleaners and our technicians all work in the same app, so you can follow every stay as it happens.": "أنت وفريق العمليات وعمال النظافة والفنيون، جميعكم تعملون على التطبيق نفسه، لتتابع كل إقامة لحظة بلحظة.",
+"Your bookings, earnings and payouts as they happen.": "حجوزاتك وأرباحك ومدفوعاتك أولًا بأول.",
+"Every check-in, check-out and guest request, on schedule.": "كل وصول ومغادرة وطلب ضيف، في موعده.",
+"A checklist for every room, signed off before guests arrive.": "قائمة مهام لكل غرفة، تُعتمد قبل وصول الضيوف.",
+"Issues logged, technicians sent, every fix confirmed.": "تسجيل الأعطال وإرسال الفنيين وتأكيد كل إصلاح."
 });

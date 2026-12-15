@@ -323,7 +323,7 @@ html[data-theme=dark] .xe-fl small{color:#b3aa9a}
    9. Landing, numbers: three versions. a Arches, b Night skyline, c Weave
    ====================================================================== */
 [data-alt][hidden]{display:none!important}
-.xn-src{text-align:center;margin-top:40px!important}
+.xn-src{text-align:center;margin-top:24px!important}
 /* a: four arches, each filled to its figure */
 .xna-row{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .xna-row li{display:grid;justify-items:center;text-align:center;align-content:start}
@@ -622,12 +622,150 @@ main>section.cta-x{--cta-gap:clamp(12px,1.4vw,20px);border-radius:0!important;ba
 main>section.cta-x>:is(.drift,.shade){inset:0 0 var(--cta-gap) 0;border-radius:clamp(24px,2.6vw,36px);overflow:hidden}
 /* footer heading links: at least 24px tall to tap (WCAG 2.5.8) */
 .foot-h a{display:inline-flex;align-items:center;min-height:24px}
-/* where a dark section with a skyline sits above the panel, its top corners show that skyline colour, not beige */
-main>.x-teal.has-sky+section.cta-x{background:linear-gradient(#0f4a42 50%,var(--x-sand) 50%)!important}
-main>.x-night.has-sky+section.cta-x{background:linear-gradient(#16594f 50%,var(--x-sand) 50%)!important}
-html[data-theme=dark] main>.x-night.has-sky+section.cta-x{background:linear-gradient(#0a3a33 50%,var(--x-sand) 50%)!important}
 /* contact hero (16 Dec): photos a touch smaller and everything nudged up, so more of it fits on a laptop screen */
 @media (min-width:861px){
   .xc3{padding-top:clamp(112px,9vw,136px)!important}
   .xc3 .xc-opts{max-width:920px;margin-top:40px}
 }
+/* home sections sized to fit a laptop screen (16 Dec) */
+/* numbers: skyline illustration capped, tighter gaps */
+.xnb-grid{margin-top:32px}
+.xnb-city{width:100%;max-width:500px;justify-self:end}
+.xnb-big{font-size:clamp(72px,7.5vw,112px)}
+.xnb-row{margin-top:32px;padding-top:24px}
+@media (max-width:899px){.xnb-city{justify-self:start}}
+/* roadmap: shorter photos; the line is pinned to the markers (it used the old 300px photo height and ran below them) */
+.xj-route{--arch-h:210px;margin-top:40px}
+.xj-arch{--arch-h:210px}
+.xj-line{top:calc(var(--arch-h) + 39px)}
+@media (max-width:899px){.xj-route{--arch-h:150px}.xj-line{top:0}}
+/* the pattern strip under the roadmap: thinner and softer */
+#roadmap>.x-sadu{height:16px;background-size:16px 16px;opacity:.8}
+/* testimonials: smaller photo, tighter gaps */
+.xt-view{margin-top:32px}
+@media (min-width:900px){.xt-photo{max-width:340px}}
+.xt-dots{margin-top:32px}
+/* ---------- rental management (16 Dec): the hub and four phones, one face of the app each ---------- */
+.xh-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.xh-top .x-head{max-width:none}
+.xh-top .btn{flex:none}
+.xh{position:relative;margin-top:40px}
+.xh-lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.xh-lines path{fill:none;stroke:rgba(229,189,106,.6);stroke-width:2;stroke-linecap:round}
+.xh-core{position:relative;display:flex;justify-content:center}
+.xh-node{display:inline-block;padding:12px 28px;border-radius:999px;background:#e5bd6a;color:#13201e;font-family:var(--fh);font-weight:700;font-size:18px;line-height:24px;box-shadow:0 14px 28px -14px rgba(0,0,0,.6)}
+.xh-row{list-style:none;display:flex;justify-content:space-between;gap:24px;max-width:1000px;margin:48px auto 0;padding:0}
+.xh-ph{--s:calc(.95s + var(--k) * .15s);flex:0 0 180px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.xh-dev{width:180px;height:342px;box-sizing:border-box;padding:7px;border-radius:30px;background:#062521;box-shadow:0 0 0 1.5px rgba(229,189,106,.55),0 30px 50px -24px rgba(0,0,0,.65)}
+.xh-scr{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fbf7ef;color:#13201e;font-size:12px;line-height:16px;text-align:start}
+.xh-sb{display:flex;align-items:center;justify-content:space-between;padding:9px 16px 7px;font-weight:700}
+.xh-sb i{position:relative;width:18px;height:9px;border:1.5px solid currentColor;border-radius:3px}
+.xh-sb i::after{content:"";position:absolute;inset:1px 4px 1px 1px;background:currentColor;border-radius:1px}
+.xh-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 8px;padding:9px 12px;border-radius:14px;color:#fff;font-family:var(--fh);font-size:14px;line-height:18px}
+.xh-bar svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xh-bar.t{background:#167c6f}.xh-bar.a{background:#5b2d74}.xh-bar.g{background:#e5bd6a;color:#13201e}.xh-bar.d{background:#10594f}
+.xh-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px 12px 14px;min-height:0}
+.xh-body p{margin:0}
+.xh-lbl{color:#5a6563}
+.xh-big{margin-top:-6px!important;font-family:var(--fh);font-weight:700;font-size:22px;line-height:28px;letter-spacing:-.02em;color:#10594f;white-space:nowrap}
+.xh-bars{display:flex;align-items:flex-end;gap:6px;height:72px;padding-bottom:4px;border-bottom:1px solid #dfd0b4}
+.xh-bars i{flex:1;height:calc(var(--h) * 100%);border-radius:4px 4px 2px 2px;background:#cfe3de;transform-origin:bottom}
+.xh-bars i.hi{background:#c9962f}
+.xh-chip{margin-top:auto!important;padding:8px 10px;border-radius:10px;background:#f1e8f6;color:#5b2d74;font-weight:700}
+.xh-it,.xh-tk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #efe3cc}
+.xh-it b,.xh-tk b{display:block;font-weight:700}
+.xh-it small,.xh-tk small{display:block;font-size:12px;line-height:16px;color:#5a6563}
+.xh-dot{flex:none;width:10px;height:10px;margin-top:3px;border-radius:50%;background:#167c6f}
+.xh-dot.g{background:#c9962f}
+.xh-ok{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#167c6f}
+.xh-ok svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.xh-ck{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #efe3cc}
+.xh-ck span{color:#5a6563;text-decoration:line-through 1.5px #5a6563}
+.xh-box{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#167c6f}
+.xh-box svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.xh-btn{margin-top:auto!important;padding:9px;border-radius:12px;background:#167c6f;color:#fff;font-weight:700;font-size:13px;text-align:center}
+.xh-tk{flex-direction:column;gap:2px;position:relative}
+.xh-tk b{display:flex;align-items:center;gap:6px}
+.xh-tk b::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9962f}
+.xh-tk.ok b::before{background:#167c6f}
+.xh-tk .xh-ok{position:absolute;top:10px;inset-inline-end:10px}
+.xh-tk.ok :is(b,small){padding-inline-end:20px}
+.xh-prog{display:block;height:6px;margin-top:8px;border-radius:3px;background:#efe3cc;overflow:hidden}
+.xh-prog i{display:block;width:70%;height:100%;border-radius:inherit;background:#c9962f;transform-origin:left}
+html[dir=rtl] .xh-prog i{transform-origin:right}
+.xh-cap{margin:0;font-family:var(--fh);font-weight:700;font-size:17px;line-height:24px;color:#fff;text-align:center}
+/* plays once when it comes into view (the script adds .is-ready, then .play); still for reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .xh-lines path{stroke-dasharray:1;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) calc(.15s + var(--k) * .08s)}
+  .xh.is-ready:not(.play) .xh-lines path{stroke-dashoffset:1}
+  .xh-node{transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .xh.is-ready:not(.play) .xh-node{opacity:0;transform:scale(.9)}
+  .xh-dev,.xh-cap{transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.4s + var(--k) * .15s)}
+  .xh.is-ready:not(.play) :is(.xh-dev,.xh-cap){opacity:0;transform:translateY(24px)}
+  .xh-bars i{transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--s) + var(--i) * .08s)}
+  .xh.is-ready:not(.play) .xh-bars i{transform:scaleY(0)}
+  .xh-it{transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--s) + var(--i) * .3s)}
+  .xh.is-ready:not(.play) .xh-it{opacity:0;transform:translateX(-12px)}
+  html[dir=rtl] .xh.is-ready:not(.play) .xh-it{transform:translateX(12px)}
+  .xh-it .xh-ok{transition:transform .45s cubic-bezier(.3,1.5,.5,1) calc(var(--s) + 1.3s)}
+  .xh.is-ready:not(.play) .xh-it .xh-ok{transform:scale(0)}
+  .xh-box{transition:background-color .25s ease,box-shadow .25s ease;transition-delay:calc(var(--s) + .3s + var(--i) * .5s)}
+  .xh-box svg path{transition:stroke-dashoffset .3s ease calc(var(--s) + .35s + var(--i) * .5s)}
+  .xh-ck span{transition:text-decoration-color .35s ease,color .35s ease;transition-delay:calc(var(--s) + .45s + var(--i) * .5s)}
+  .xh.is-ready:not(.play) .xh-box{background:#fff;box-shadow:inset 0 0 0 1.5px #a9a091}
+  .xh.is-ready:not(.play) .xh-box svg path{stroke-dashoffset:1}
+  .xh.is-ready:not(.play) .xh-ck span{text-decoration-color:transparent;color:#13201e}
+  .xh-btn{transition:background-color .35s ease,color .35s ease,box-shadow .35s ease;transition-delay:calc(var(--s) + 1.95s)}
+  .xh.is-ready:not(.play) .xh-btn{background:transparent;color:#167c6f;box-shadow:inset 0 0 0 1.5px #167c6f}
+  .xh-prog i{transition:transform 1.6s cubic-bezier(.3,.7,.3,1) calc(var(--s) + .2s)}
+  .xh.is-ready:not(.play) .xh-prog i{transform:scaleX(0)}
+  .xh-tk .xh-ok{transition:transform .45s cubic-bezier(.3,1.5,.5,1) calc(var(--s) + .9s)}
+  .xh.is-ready:not(.play) .xh-tk .xh-ok{transform:scale(0)}
+}
+/* tablet: two by two, no branch lines; phone: a row you swipe */
+@media (max-width:1099px){
+  .xh-row{display:grid;grid-template-columns:repeat(2,180px);justify-content:center;gap:40px 64px;max-width:none}
+}
+@media (max-width:599px){
+  .xh-scroll{margin-inline:-24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .xh-scroll::-webkit-scrollbar{display:none}
+  .xh-scroll:focus-visible{outline:3px solid var(--x-gold-lt);outline-offset:-3px}
+  .xh-row{display:flex;justify-content:flex-start;gap:20px;width:max-content;margin-top:32px;padding:4px 24px 12px}
+  .xh-ph{scroll-snap-align:center}
+}
+/* closing panel (16 Dec): a touch roomier */
+main>section.cta-x>.wrap{padding-block:clamp(104px,10vw,152px)!important}
+/* the three home sections a step smaller again (16 Dec) */
+.xnb-grid{margin-top:24px}
+.xnb-city{max-width:440px}
+.xnb-big{font-size:clamp(64px,6.5vw,96px)}
+.xnb-k{font-size:20px;line-height:28px}
+.xnb-bars{margin-top:24px}
+.xnb-row{margin-top:24px;padding-top:20px}
+.xj-route{--arch-h:180px;margin-top:32px}
+.xj-arch{--arch-h:180px}
+.xj-stop h3{font-size:24px;line-height:30px}
+@media (max-width:899px){.xj-route{--arch-h:150px}}
+@media (min-width:900px){.xt-photo{max-width:300px}}
+.xt-q blockquote{font-size:clamp(20px,2vw,28px)}
+.xt-q figcaption{margin-top:28px;padding-top:20px}
+/* light mode (16 Dec): dark sections sit a shade lighter than in dark mode, so the two modes read differently.
+   An inset shadow paints over the background but under the content, so artwork and text keep their colours. */
+html:not([data-theme=dark]) main :is(.x-night,.x-teal,.x-aub,.feat-ota,.heroL){box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.06)}
+/* rental management hub (16 Dec, later): the link sits under the phones; phones a touch shorter so it all still fits */
+.xh{margin-top:32px}
+.xh-row{margin-top:40px}
+.xh-ph{gap:12px}
+.xh-dev{height:326px}
+.xh-more{margin:24px 0 0;text-align:center}
+.xh-more .x-link:focus-visible{outline:3px solid var(--x-gold-lt);outline-offset:4px;border-radius:6px}
+@media (max-width:599px){.xh-more{margin-top:16px}}
+/* closing panel (16 Dec): on every page it sits on beige, with beige above it too, as on the landing page */
+main>section.cta-x{padding-top:clamp(24px,3vw,40px)}
+main>section.cta-x>:is(.drift,.shade){inset:clamp(24px,3vw,40px) 0 var(--cta-gap) 0}
+.xh-desc{margin:-4px 0 0;max-width:200px;font-size:15px;line-height:22px;color:rgba(255,255,255,.8);text-align:center;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){
+  .xh-desc{transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.5s + var(--k) * .15s)}
+  .xh.is-ready:not(.play) .xh-desc{opacity:0;transform:translateY(24px)}
+}
+@media (min-width:600px){.xh-desc{width:224px;max-width:none}}

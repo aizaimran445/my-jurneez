@@ -143,3 +143,44 @@
   if (eco) eco.dataset.v = 'a';
   try { ['steps', 'eco', 'numbers', 'open'].forEach(function (k) { localStorage.removeItem('mj-pick-' + k); }); } catch (e) {}
 })();
+
+/* ---------- rental management hub (16 Dec): lines from MyJurneez to each phone, then the screens play once ---------- */
+document.querySelectorAll('[data-hub]').forEach(function (hub) {
+  var svg = hub.querySelector('.xh-lines'), node = hub.querySelector('.xh-node'), scroll = hub.querySelector('.xh-scroll');
+  var phones = [].slice.call(hub.querySelectorAll('.xh-ph')), num = hub.querySelector('[data-hub-to]');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 1100px)');
+  function box(el) { var r = el.getBoundingClientRect(), h = hub.getBoundingClientRect(); return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height }; }
+  function draw() {
+    /* the phones' own boxes (the li), not the rising devices, so the lines never chase the animation */
+    if (!wide.matches) { svg.innerHTML = ''; } else {
+      var n = box(node), x0 = n.x + n.w / 2, y0 = n.y + n.h;
+      svg.innerHTML = phones.map(function (p, k) {
+        var b = box(p), x = b.x + b.w / 2, y = b.y - 10, m = (y0 + y) / 2;
+        return '<path pathLength="1" style="--k:' + k + '" d="M' + x0 + ' ' + y0 + 'C' + x0 + ' ' + m + ' ' + x + ' ' + m + ' ' + x + ' ' + y + '"/>';
+      }).join('');
+    }
+    /* the swipe row on phones is reachable by keyboard only when it actually scrolls */
+    var scrolls = scroll.scrollWidth > scroll.clientWidth + 1;
+    if (scrolls) { scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', (document.documentElement.lang === 'ar' ? 'شاشات التطبيق' : 'App screens')); }
+    else { scroll.removeAttribute('tabindex'); scroll.removeAttribute('role'); scroll.removeAttribute('aria-label'); }
+  }
+  var t; function later() { cancelAnimationFrame(t); t = requestAnimationFrame(draw); }
+  addEventListener('resize', later); if (document.fonts) document.fonts.ready.then(later); draw();
+  if (still || !window.IntersectionObserver) { hub.classList.add('play'); return; }
+  var to = +num.dataset.hubTo, shown = num.textContent;
+  num.textContent = '0';
+  hub.classList.add('is-ready');
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); draw(); hub.classList.add('play');
+    setTimeout(function () {
+      var t0 = performance.now();
+      (function step(now) {
+        var p = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - p, 3);
+        num.textContent = p < 1 ? Math.round(to * e).toLocaleString('en-US') : shown;
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }, 950);
+  }, { threshold: 0.3 });
+  io.observe(hub);
+});

@@ -114,7 +114,7 @@
     '</div></div>';
 
   var foot =
-    '<footer class="foot"><i class="najdi-band" aria-hidden="true"></i><div class="wrap"><div class="foot-grid">' +
+    '<footer class="foot"><div class="wrap"><div class="foot-grid">' +
       '<div class="foot-brand"><img src="/assets/logo-dark.png" alt="MyJurneez" width="837" height="200"></div>' +
       '<div><h2 class="foot-h">Direct links</h2><ul>' + services.map(function (s) { return '<li><a href="' + s[1] + '"' + NEW_TAB + '>' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
       '<div class="foot-stack"><h2 class="foot-h"><a href="/about">About us</a></h2><h2 class="foot-h"><a href="/support/faq">FAQ</a></h2></div>' +
