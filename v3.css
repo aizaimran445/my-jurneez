@@ -820,7 +820,8 @@ main>.x-sec:has([data-hub]){padding-block:clamp(64px,6vw,88px)}
   /* contact: the two photos give up height on short screens only, so both cards end on screen */
   .xc3{padding-top:104px!important}
   .xc3 .xc-opts{margin-top:32px}
-  .xc3 .xc-opt .x-arch{aspect-ratio:auto;height:clamp(220px,calc(100vh - 490px),346px)}
+  /* keep the arch shape: on short screens the two cards get narrower instead, so the photos stay true arches */
+  .xc3 .xc-opts{max-width:min(920px,calc(clamp(240px,100vh - 480px,360px) * 4 / 3.4 * 2 + 56px))}
 }
 /* Arabic sets the four steps on taller lines: on short laptop screens give the drawing a little less height so it all still fits */
 @media (min-width:900px) and (min-height:600px) and (max-height:800px){
@@ -838,4 +839,34 @@ main>.x-sec:has([data-hub]){padding-block:clamp(64px,6vw,88px)}
 }
 @media (min-width:900px) and (min-height:600px) and (max-height:800px){
   html[dir=rtl] #advisory.xs-pinned .xs-art .k{max-height:50vh}
+}
+/* closing panel (17 Dec): smaller, and set in from the screen edges so it floats on the beige */
+main>section.cta-x{--cta-side:clamp(16px,5vw,96px);min-height:0;padding-inline:var(--cta-side)}
+main>section.cta-x>:is(.drift,.shade){inset:clamp(24px,3vw,40px) var(--cta-side) var(--cta-gap) var(--cta-side)}
+main>section.cta-x>.drift{box-shadow:0 28px 56px -28px rgba(11,54,48,.45)}
+main>section.cta-x>.wrap{padding-block:clamp(72px,7vw,112px)!important}
+main>section.cta-x h2{font-size:clamp(30px,3vw,44px)}
+/* numbers and roadmap (17 Dec): on laptops each fits one screen with its skyline and edge strip, so nothing spills into the next */
+@media (min-width:1100px){
+  main>section.x-sec.has-sky[aria-labelledby=num-t]{padding-top:96px;padding-bottom:clamp(96px,calc(100vh - 625px),208px)}
+  main>section.x-sec[aria-labelledby=num-t] .x-sky{height:clamp(64px,calc(100vh - 650px),128px)!important}
+  #roadmap{padding-top:96px}
+  #roadmap .xj-route,#roadmap .xj-arch{--arch-h:clamp(120px,calc(100vh - 610px),180px)}
+  #roadmap .xj-city{margin-top:clamp(-24px,calc(100vh - 840px),80px)}
+}
+@media (min-width:1100px){#roadmap .xj-arch{width:min(100%,calc(var(--arch-h) * 1.6))}}
+/* visual QA, 17 Dec */
+@media (min-width:1100px){
+  /* rental management page, platform section: clear the menu bar like the other sections, so the whole hub fits one screen */
+  main>.x-sec:has(.xh-desc){padding-top:104px;padding-bottom:56px}
+  .x-sec:has(.xh-desc) .xh-row{margin-top:28px}
+  /* "What we do" pillars: a little tighter again so both rows end on screen */
+  .sv-pillars{row-gap:24px}
+  .sv-pillars>li{padding-top:16px}
+  .sv-pillars>li>svg{width:32px;height:32px}
+}
+@media (min-width:1100px){
+  main>.x-sec:has(.xh-desc){padding-top:96px}
+  .x-sec:has(.xh-desc) .xh-dev{height:300px}
+  .x-sec:has(.xh-desc) .xh-ph{gap:10px}
 }

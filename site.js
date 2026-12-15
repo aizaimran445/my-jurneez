@@ -163,8 +163,15 @@
     while ((tn = tw.nextNode())) todo.push(tn);
     todo.forEach(function (n) { var k = norm(n.nodeValue); if (k && D[k]) { var m = n.nodeValue.match(/^\s*/)[0], e = n.nodeValue.match(/\s*$/)[0]; n.nodeValue = m + D[k] + e; } });
     document.querySelectorAll("[aria-label], [alt], [placeholder], [title]").forEach(function (el) { ["aria-label", "alt", "placeholder", "title"].forEach(function (a) { var v = el.getAttribute(a); if (v && D[norm(v)]) el.setAttribute(a, D[norm(v)]); }); });
-    /* labels inside drawings: centre them in their pill, since Arabic runs the other way */
-    document.querySelectorAll("svg:not(.il):not(.eco-art):not(.nx-g) text").forEach(function (t) { var r = t.previousElementSibling; while (r && r.tagName !== "rect") r = r.previousElementSibling; if (!r) return; t.setAttribute("x", +r.getAttribute("x") + r.getAttribute("width") / 2); t.setAttribute("text-anchor", "middle"); t.setAttribute("direction", "rtl"); });
+    /* labels inside drawings: centre them in their pill, since Arabic runs the other way. Only a text that really sits
+       inside a small pill is moved (17 Dec): a heading or list line beside an icon keeps its place, or it would jump onto the card centre */
+    document.querySelectorAll("svg:not(.il):not(.eco-art):not(.nx-g) text").forEach(function (t) {
+      var r = t.previousElementSibling; while (r && r.tagName !== "rect") r = r.previousElementSibling; if (!r) return;
+      var rx = +r.getAttribute("x") || 0, ry = +r.getAttribute("y") || 0, rw = +r.getAttribute("width") || 0, rh = +r.getAttribute("height") || 0;
+      var tx = +t.getAttribute("x"), ty = +t.getAttribute("y");
+      if (!(rh <= 48 && ty >= ry && ty <= ry + rh && tx >= rx && tx <= rx + rw)) return;
+      t.setAttribute("x", rx + rw / 2); t.setAttribute("text-anchor", "middle"); t.setAttribute("direction", "rtl");
+    });
     document.title = document.title.split(" · ").map(function (p) { return D[p] || p; }).join(" · ");
   }
   function themeLabel() {

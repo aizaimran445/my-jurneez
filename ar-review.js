@@ -406,7 +406,7 @@ Object.assign(window.MJ_AR, {
 "Operations": "العمليات", "Calendar": "التقويم", "Tasks": "المهام", "Guests": "الضيوف",
 "12 apartments · Riyadh": "12 شقة · الرياض",
 "Housekeeping": "التدبير المنزلي", "Done 11:42": "تم 11:42", "Smart lock": "قفل ذكي", "Code sent to guest": "أُرسل الرمز للضيف",
-"Guest care": "رعاية الضيوف", "24/7, 2 min reply": "على مدار الساعة، رد خلال دقيقتين", "Shomoos": "شموس", "Every guest registered": "كل ضيف مسجّل",
+"Guest care": "رعاية الضيوف", "24/7, 2 min reply": "24/7، رد بدقيقتين", "Shomoos": "شموس", "Every guest registered": "كل ضيف مسجّل",
 "Inspection": "الفحص", "42 checks per stay": "42 نقطة فحص لكل إقامة",
 "Listed on": "معروضة على", "Riyadh stays": "إقامات الرياض", "Top result": "النتيجة الأولى", "Daily pricing": "تسعير يومي",
 "Photo": "جلسة", "shoot": "تصوير", "Social": "التواصل",
@@ -551,5 +551,7 @@ Object.assign(window.MJ_AR, {
 "Your bookings, earnings and payouts as they happen.": "حجوزاتك وأرباحك ومدفوعاتك أولًا بأول.",
 "Every check-in, check-out and guest request, on schedule.": "كل وصول ومغادرة وطلب ضيف، في موعده.",
 "A checklist for every room, signed off before guests arrive.": "قائمة مهام لكل غرفة، تُعتمد قبل وصول الضيوف.",
-"Issues logged, technicians sent, every fix confirmed.": "تسجيل الأعطال وإرسال الفنيين وتأكيد كل إصلاح."
+"Issues logged, technicians sent, every fix confirmed.": "تسجيل الأعطال وإرسال الفنيين وتأكيد كل إصلاح.",
+/* booking platform drawing, search bar (17 Dec) */
+"· 3 nights · 2 guests": "· 3 ليالٍ · ضيفان"
 });
