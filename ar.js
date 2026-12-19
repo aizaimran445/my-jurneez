@@ -125,8 +125,6 @@ window.MJ_AR = {
 "MyJurneez on Instagram (link to come)": "MyJurneez على إنستغرام (الرابط قريبًا)",
 "MyJurneez on X (link to come)": "MyJurneez على إكس (الرابط قريبًا)",
 "MyJurneez on LinkedIn (link to come)": "MyJurneez على لينكدإن (الرابط قريبًا)",
-"MyJurneez on TikTok (link to come)": "MyJurneez على تيك توك (الرابط قريبًا)",
-"MyJurneez on Snapchat (link to come)": "MyJurneez على سناب شات (الرابط قريبًا)",
 "Close": "إغلاق",
 "e.g. Al Malqa": "مثال: الملقا",
 "Home": "الرئيسية",

@@ -870,3 +870,104 @@ main>section.cta-x h2{font-size:clamp(30px,3vw,44px)}
   .x-sec:has(.xh-desc) .xh-dev{height:300px}
   .x-sec:has(.xh-desc) .xh-ph{gap:10px}
 }
+
+/* coming soon (19 Dec): the guest booking site is not open yet; /book redirects here */
+main>section.soon{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding-block:128px 80px}
+.soon-grid{position:relative;z-index:1;display:grid;gap:48px;align-items:center}
+@media (min-width:900px){.soon-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(48px,6vw,96px)}}
+.soon-arch{aspect-ratio:10/11;width:100%;max-width:420px;max-height:62vh;margin:0 auto;box-shadow:0 0 0 2px var(--x-gold-lt),0 0 0 12px rgba(229,189,106,.14),0 40px 60px -30px rgba(0,0,0,.7)}
+@media (min-width:900px){.soon-arch{max-height:none;max-height:min(560px,calc(100vh - 220px));width:auto;height:min(560px,calc(100vh - 220px))}}
+.soon-arch img{width:100%;height:100%;object-fit:cover}
+.soon-txt{display:grid;gap:16px;justify-items:start;max-width:560px}
+.soon-txt h1{color:#fff;font-size:clamp(40px,4.4vw,60px);line-height:1.05;letter-spacing:-.03em;margin:0}
+.soon-txt .lead{color:rgba(255,255,255,.82);font-size:18px;line-height:1.6;margin:0}
+.soon-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+@media (max-width:899px){.soon-txt{justify-items:center;text-align:center;margin-inline:auto}.soon-ctas{justify-content:center}}
+
+/* dark mode hovers (19 Dec): one rule for the whole site. Resting accent #79beb0, hover always the lighter #a9dccf,
+   the current page keeps #79beb0 with its gold underline. Nothing turns dark-on-dark or white-on-light any more. */
+html[data-theme=dark] .hdr :is(.navlink,.tgl,.stay-link):hover,
+html[data-theme=dark] .hdr .navlink:is([aria-current=page],.current):hover,
+html[data-theme=dark] .sheet :is(.sh-l,.tgl):hover,
+html[data-theme=dark] .fq-q:hover span,
+html[data-theme=dark] .fq-pill:not([aria-pressed=true]):hover,
+html[data-theme=dark] :is(.fp-cb,.ct-f,.fp-form) a:hover,
+html[data-theme=dark] main :is(p,li,dd)>a:not(.btn):hover{color:#a9dccf!important}
+html[data-theme=dark] .fq-pill:not([aria-pressed=true]):hover{border-color:#79beb0}
+html[data-theme=dark] .hdr .stay-link:hover{box-shadow:inset 0 0 0 1px rgba(169,220,207,.6)}
+/* the open hero keeps its gold hovers, as in light mode */
+html.hv-over[data-theme=dark] .hdr :is(.navlink,.tgl,.stay-link):hover{color:var(--gold-lt)!important}
+/* contact tooltip: dark mode turns the site's ink colour light, so the tip gets its own light chip with dark text */
+html[data-theme=dark] .contact-fab-tip{background:#edf2f1;color:#0b1f1c;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+
+/* guest enquiries side panel (19 Dec): photo, heading and the call/WhatsApp buttons fit one laptop screen; two separate buttons */
+.xf3-side .xf-urgent{display:grid;gap:16px}
+.xf3-side .xf-urgent p{margin:0}
+.xf-reach{display:flex;flex-wrap:wrap;gap:12px}
+.xf-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:var(--r-ctl,12px);font-family:var(--fh);font-weight:700;font-size:15px;line-height:20px;text-decoration:none;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.xf-btn svg{width:20px;height:20px;flex:none}
+.xf-call{color:#fff;box-shadow:inset 0 0 0 1.5px var(--x-gold-lt)}
+.xf-call .xf-num{color:var(--x-gold-lt);white-space:nowrap}
+.xf-call:hover,.xf-call:focus-visible{background:rgba(229,189,106,.12);transform:translateY(-1px)}
+.xf-wa{background:var(--x-gold-lt);color:#1b0d25}
+.xf-wa:hover,.xf-wa:focus-visible{background:#f0d394;transform:translateY(-1px)}
+.xf-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (min-width:1000px){
+  .fp.xf3 .xf3-side{align-self:start;top:104px;gap:20px}
+  .fp.xf3 .xf3-side .x-arch{width:min(100%,440px,calc((100vh - 400px) * 4 / 3.6))}
+}
+@media (prefers-reduced-motion:reduce){.xf-btn{transition:none}.xf-btn:hover{transform:none}}
+.xf3-side .xf-urgent a.xf-call{color:#fff}
+.xf3-side .xf-urgent a.xf-wa,html[data-theme=dark] .xf3-side .xf-urgent a.xf-wa{color:#1b0d25!important}
+html[data-theme=dark] .xf3-side .xf-urgent a.xf-call{color:#fff!important}
+
+/* phones (19 Dec): no room for the outlined Arabic word; it sat behind the heading and text */
+@media (max-width:759px){.ab-word{display:none}}
+.ab-kinds svg{display:block;margin-inline:auto}
+.xf-btn{flex:1 1 auto;justify-content:center}
+
+/* small phones (19 Dec): a long button label may wrap instead of running off the screen */
+@media (max-width:479px){
+  main .btn{max-width:100%;white-space:normal;text-align:center;height:auto;min-height:48px;padding-block:12px}
+  main .btn-big{padding-inline:20px!important}
+}
+/* small phones: each number sits above its label, so long Arabic figures fit */
+@media (max-width:479px){
+  .xnb-row li{grid-template-columns:64px minmax(0,1fr);column-gap:16px;row-gap:4px}
+  .xnb-row li>svg{grid-row:1/3;width:64px}
+  .xnb-row b{font-size:30px}
+}
+
+/* phones (19 Dec): the app screens show one at a time and slide on by themselves; dots below */
+.xh-dots{display:none}
+@media (max-width:599px){
+  .xh-scroll{scroll-behavior:auto}
+  .xh-row{width:auto;gap:0;padding:4px 0 12px}
+  .xh-ph{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+  .xh-dots{display:flex;justify-content:center;gap:4px;margin-top:8px}
+  .xh-dots button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:32px;height:32px;cursor:pointer;border-radius:50%}
+  .xh-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:width .3s,background-color .3s,border-radius .3s}
+  .xh-dots button[aria-current=true]::before{width:22px;border-radius:4px;background:var(--x-gold-lt)}
+  .xh-dots button:focus-visible{outline:2px solid var(--x-gold-lt);outline-offset:-2px}
+}
+@media (max-width:599px) and (prefers-reduced-motion:reduce){.xh-dots button::before{transition:none}}
+
+/* phones (19 Dec): the "We study" and "We plan" drawings get slightly larger labels */
+@media (max-width:599px){
+  #st-plan svg.k .k15{font-size:18px}
+  #st-study svg.k .k14{font-size:16px}
+  #st-study svg.k .k15{font-size:17px}
+  #st-study svg.k .k16{font-size:18px}
+}
+
+/* dark mode drawings (19 Dec): purple labels and icons, and the dark teal connector lines, are lifted so they read on the dark cards */
+html[data-theme=dark] .k text.k-aub6{fill:#d2abe8}
+html[data-theme=dark] .k path.k-aub6{fill:#c08fdb}
+html[data-theme=dark] .k g[stroke="#10594f"]{stroke:#4fa595}
+/* the round contact button sits in the bottom corner; the footer's last row keeps clear of it */
+.foot-bottom{padding-inline-end:88px}
+@media (max-width:599px){.foot-bottom{padding-inline-end:64px}}
+html[data-theme=dark] .k text:is(.k-teal7,.k-teal){fill:#79beb0}
+/* small gold text in drawings uses a deeper gold on light cards, so it reads (the bright gold stays for shapes) */
+.k .k-golddk{fill:#8a6516}
+html[data-theme=dark] .k .k-golddk{fill:var(--x-gold-lt)}

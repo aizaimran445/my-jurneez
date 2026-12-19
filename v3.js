@@ -166,6 +166,37 @@ document.querySelectorAll('[data-hub]').forEach(function (hub) {
   }
   var t; function later() { cancelAnimationFrame(t); t = requestAnimationFrame(draw); }
   addEventListener('resize', later); if (document.fonts) document.fonts.ready.then(later); draw();
+  /* phones (19 Dec): one app screen at a time, sliding on by itself every few seconds; dots show where you are.
+     A swipe or a tapped dot only pauses it for a moment, then it carries on; it holds still while it has keyboard focus,
+     while it is off screen or the tab is hidden, and never moves at all with reduced motion */
+  (function () {
+    var phone = matchMedia('(max-width: 599px)'), n = phones.length, cur = 0, seen = false, focus = false, pauseUntil = 0, ours = 0;
+    var dots = document.createElement('div'); dots.className = 'xh-dots';
+    var ar = document.documentElement.lang === 'ar';
+    dots.innerHTML = phones.map(function (p, k) {
+      var cap = p.querySelector('.xh-cap'); var name = cap ? cap.textContent.trim() : String(k + 1);
+      return '<button type="button" aria-label="' + (ar ? 'عرض ' : 'Show ') + name + '"></button>';
+    }).join('');
+    scroll.after(dots);
+    var btns = [].slice.call(dots.children);
+    function dir() { return getComputedStyle(scroll).direction === 'rtl' ? -1 : 1; }
+    function mark() { btns.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); }); }
+    function go(k) { cur = (k + n) % n; ours = performance.now() + 900; scroll.scrollTo({ left: dir() * cur * scroll.clientWidth, behavior: 'smooth' }); mark(); }
+    function pause(ms) { pauseUntil = performance.now() + ms; }
+    scroll.addEventListener('scroll', function () {
+      if (!scroll.clientWidth) return;
+      if (performance.now() > ours) pause(6000); /* the visitor swiped */
+      var k = Math.round(Math.abs(scroll.scrollLeft) / scroll.clientWidth); if (k !== cur && k < n) { cur = k; mark(); }
+    }, { passive: true });
+    hub.addEventListener('focusin', function () { focus = true; });
+    hub.addEventListener('focusout', function () { focus = false; pause(4000); });
+    btns.forEach(function (b, k) { b.addEventListener('click', function () { go(k); pause(8000); }); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(scroll); else seen = true;
+    mark();
+    if (!still) setInterval(function () {
+      if (seen && !focus && phone.matches && !document.hidden && performance.now() > pauseUntil) go(cur + 1);
+    }, 3500);
+  })();
   if (still || !window.IntersectionObserver) { hub.classList.add('play'); return; }
   var to = +num.dataset.hubTo, shown = num.textContent;
   num.textContent = '0';

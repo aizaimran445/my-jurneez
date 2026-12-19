@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/book", "destination": "/coming-soon", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/services/:slug", "destination": "/services-:slug" },
     { "source": "/support/:slug", "destination": "/support-:slug" }

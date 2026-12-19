@@ -86,7 +86,7 @@
   function cur(id) { return id === page ? ' aria-current="page"' : ''; }
   function popItems(list) {
     return list.map(function (s) {
-      return '<a class="pl" href="' + s[1] + '"' + cur(s[0]) + NEW_TAB + '>' + s[3] + '</a>';
+      return '<a class="pl" href="' + s[1] + '"' + cur(s[0]) + '>' + s[3] + '</a>';
     }).join('');
   }
   var inServices = services.some(function (s) { return s[0] === page; });
@@ -116,7 +116,7 @@
   var foot =
     '<footer class="foot"><div class="wrap"><div class="foot-grid">' +
       '<div class="foot-brand"><img src="/assets/logo-dark.png" alt="MyJurneez" width="837" height="200"></div>' +
-      '<div><h2 class="foot-h">Direct links</h2><ul>' + services.map(function (s) { return '<li><a href="' + s[1] + '"' + NEW_TAB + '>' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
+      '<div><h2 class="foot-h">Direct links</h2><ul>' + services.map(function (s) { return '<li><a href="' + s[1] + '">' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
       '<div class="foot-stack"><h2 class="foot-h"><a href="/about">About us</a></h2><h2 class="foot-h"><a href="/support/faq">FAQ</a></h2></div>' +
       '<div><h2 class="foot-h">Client support</h2><ul><li><a href="/sales">Talk to sales</a></li></ul></div>' +
       '<div><h2 class="foot-h">Guest support</h2><ul><li><a href="/book"' + NEW_TAB + '>Book a stay</a></li><li><a href="/guest-support">Guest enquiries</a></li></ul></div>' +
@@ -132,15 +132,13 @@
 '<a href="#" data-placeholder aria-label="MyJurneez on Instagram (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 3.6c2.7 0 3 0 4.1.1 2.8.1 4.1 1.4 4.2 4.2.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.8-1.4 4.1-4.2 4.2-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.8-.1-4.1-1.4-4.2-4.2C3.6 15 3.6 14.7 3.6 12s0-3 .1-4.1C3.8 5.1 5.1 3.8 7.9 3.7 9 3.6 9.3 3.6 12 3.6ZM12 2C9.3 2 8.9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on X (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.3L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7L17.8 3Zm-1 16.2h1.7L7.3 4.7H5.5l11.3 14.5Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on LinkedIn (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.4V20h3.5V8.8ZM5.2 3.4a2 2 0 1 0 0 4.1 2 2 0 0 0 0-4.1ZM20.6 13.9c0-3-.7-5.4-4.2-5.4-1.7 0-2.8.9-3.3 1.8V8.8H9.8V20h3.5v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.5v-6.1Z"/></svg></a>' +
-'<a href="#" data-placeholder aria-label="MyJurneez on TikTok (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2-2.8V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7Z"/></svg></a>' +
-'<a href="#" data-placeholder aria-label="MyJurneez on Snapchat (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c2.6 0 4.9 2 4.9 5v2.1c.5.2 1.3-.3 1.7 0 .5.4.2 1-.4 1.3-.6.3-1.6.5-1.5 1.1.4 1.6 1.8 3.2 3.5 3.6.4.1.4.5.1.7-.6.4-1.5.4-2 .7-.3.3-.1 1-.6 1.1-.6.1-1.4-.3-2.4 0-1.1.3-1.9 1.6-3.3 1.6s-2.2-1.3-3.3-1.6c-1-.3-1.8.1-2.4 0-.5-.1-.3-.8-.6-1.1-.5-.3-1.4-.3-2-.7-.3-.2-.3-.6.1-.7 1.7-.4 3.1-2 3.5-3.6.1-.6-.9-.8-1.5-1.1-.6-.3-.9-.9-.4-1.3.4-.3 1.2.2 1.7 0V7.5c0-3 2.3-5 4.9-5Z"/></svg></a>' +
       '</div></div>' +
     '</div></div></footer>';
 
   /* review 14 Dec: the sticky sales button and side panel are gone. A small contact icon sits in the corner instead;
-     it opens the contact page (phone, email, office, and the two ways to reach us) in a new tab. */
+     it opens the contact page (phone, email, office, and the two ways to reach us). 19 Dec: owner pages open in the same tab; only the guest site (/book) opens a new one. */
   var corner = page === 'contact' ? '' :
-    '<a class="contact-fab" href="/contact"' + NEW_TAB + ' aria-label="Contact us">' + MJ.icon('chat') + '<span class="contact-fab-tip" aria-hidden="true">Contact us</span></a>';
+    '<a class="contact-fab" href="/contact" aria-label="Contact us">' + MJ.icon('chat') + '<span class="contact-fab-tip" aria-hidden="true">Contact us</span></a>';
 
   body.insertAdjacentHTML('afterbegin', header);
   body.insertAdjacentHTML('beforeend', foot + corner);
@@ -170,7 +168,15 @@
       var rx = +r.getAttribute("x") || 0, ry = +r.getAttribute("y") || 0, rw = +r.getAttribute("width") || 0, rh = +r.getAttribute("height") || 0;
       var tx = +t.getAttribute("x"), ty = +t.getAttribute("y");
       if (!(rh <= 48 && ty >= ry && ty <= ry + rh && tx >= rx && tx <= rx + rw)) return;
+      /* a box that also holds an icon (a tick, a dot) keeps its label beside the icon */
+      for (var s = r.nextElementSibling; s && s !== t; s = s.nextElementSibling) if (s.tagName !== "text") return;
       t.setAttribute("x", rx + rw / 2); t.setAttribute("text-anchor", "middle"); t.setAttribute("direction", "rtl");
+    });
+    /* 19 Dec: an Arabic label mixed with numbers or Latin words is set as one right-to-left run (RLE … PDF), so its words keep their
+       Arabic order while the label stays where the drawing put it */
+    document.querySelectorAll("svg text").forEach(function (t) {
+      if (!/[\u0600-\u06FF]/.test(t.textContent) || t.firstChild && t.firstChild.nodeValue === "\u202B") return;
+      t.insertBefore(document.createTextNode("\u202B"), t.firstChild); t.appendChild(document.createTextNode("\u202C"));
     });
     document.title = document.title.split(" · ").map(function (p) { return D[p] || p; }).join(" · ");
   }
