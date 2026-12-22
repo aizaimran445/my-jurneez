@@ -14,7 +14,7 @@ The MyJurneez website: the owner site (short-stay management for apartment owner
 | `/contact` | `contact.html` |
 | `/sales` | `sales.html` (Talk to sales form) |
 | `/guest-support` | `guest-support.html` (Guest enquiries form) |
-| `/privacy`, `/terms`, `/cookies`, `/accessibility` | legal pages |
+| `/privacy`, `/terms`, `/cookies` | legal pages (`/accessibility` redirects home) |
 | `/support/faq` | `support-faq.html` |
 | `/support/contact` | `support-contact.html` (redirects to `/sales`) |
 | `/book` | `book.html` (guest booking app, self-contained) |

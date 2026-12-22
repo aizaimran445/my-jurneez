@@ -78,8 +78,7 @@
   var legal = [
     ['privacy', '/privacy', 'Privacy policy'],
     ['terms', '/terms', 'Terms of service'],
-    ['cookies', '/cookies', 'Cookie policy'],
-    ['accessibility', '/accessibility', 'Accessibility statement']
+    ['cookies', '/cookies', 'Cookie policy']
   ];
   var NEW_TAB = ' target="_blank" rel="noopener"';
   MJ.contact = { phone: '+966 56 406 6589', tel: '+966564066589', email: 'info@myjurneez.com', address: 'Riyadh, Saudi Arabia' };
