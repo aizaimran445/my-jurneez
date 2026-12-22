@@ -264,3 +264,18 @@ document.querySelectorAll('[data-hub]').forEach(function (hub) {
   addEventListener('resize', tick);
   tick();
 })();
+
+/* ---------- legal pages (22 Dec): the contents list marks the section you are reading ---------- */
+(function () {
+  var toc = document.querySelector('.lg-toc'); if (!toc || !window.IntersectionObserver) return;
+  var links = [].slice.call(toc.querySelectorAll('a[href^="#"]')), secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark(id) { links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); }); }
+  var io = new IntersectionObserver(function () {
+    var cur = secs[0];
+    secs.forEach(function (s) { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) cur = s; });
+    if (cur) mark(cur.id);
+  }, { rootMargin: '0px 0px -60% 0px', threshold: [0, 1] });
+  secs.forEach(function (s) { if (s) io.observe(s); });
+  addEventListener('scroll', function () { var cur = secs[0]; secs.forEach(function (s) { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) cur = s; }); if (cur) mark(cur.id); }, { passive: true });
+  mark(secs[0] && secs[0].id);
+})();

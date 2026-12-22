@@ -625,5 +625,9 @@ Object.assign(window.MJ_AR, {
 "Apartments in this area": "الشقق في هذه المنطقة",
 "Remove this location": "إزالة هذا الموقع",
 "Remove location": "إزالة الموقع",
-"Add another location": "إضافة موقع آخر"
+"Add another location": "إضافة موقع آخر",
+/* legal pages (22 Dec) */
+"On this page": "في هذه الصفحة",
+"Questions about this page?": "لديك سؤال عن هذه الصفحة؟",
+"Email us at": "راسلنا على"
 });
