@@ -991,3 +991,12 @@ html[data-theme=dark] .xh-scr b{color:inherit!important}
   .xh-core{display:none}
   .x-sec .xh .xh-row,.x-sec:has([data-hub]) .xh-row{margin-top:24px}
 }
+
+/* QA 22 Dec: every tap target on touch screens is at least 44px (the visual size stays the same) */
+@media (max-width:1023px){
+  .foot-h a,.x-crumbs a,.xc-direct a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .x-crumbs a{margin-block:-10px}
+  .xt-dots button{width:44px;height:44px}
+  .foot .soc a{width:44px;height:44px}
+}
+@media (max-width:599px){.xh-dots button{width:44px;height:44px}.xh-dots{gap:0}}

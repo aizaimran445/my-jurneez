@@ -185,7 +185,6 @@ Object.assign(window.MJ_AR = window.MJ_AR || {}, {
 
 /* legal pages: headings and the draft notice (the body text stays in English until legal approves it) */
 "Last updated 14 December 2026": "آخر تحديث 14 ديسمبر 2026",
-"Draft for legal review. This text is a starting point and is not yet approved.": "مسودة للمراجعة القانونية. هذا النص نقطة بداية ولم يُعتمد بعد.",
 "What we collect": "ما نجمعه", "How we use it": "كيف نستخدمه", "How we protect it": "كيف نحميه", "Your rights": "حقوقك",
 "Our website": "موقعنا", "Owner services": "خدمات الملاك", "Guest bookings": "حجوزات الضيوف", "Governing law": "القانون الحاكم",
 "What we store": "ما نحفظه", "What we do not do": "ما لا نفعله", "Your choices": "خياراتك",
