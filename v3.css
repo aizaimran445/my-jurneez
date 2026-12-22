@@ -971,3 +971,23 @@ html[data-theme=dark] .k text:is(.k-teal7,.k-teal){fill:#79beb0}
 /* small gold text in drawings uses a deeper gold on light cards, so it reads (the bright gold stays for shapes) */
 .k .k-golddk{fill:#8a6516}
 html[data-theme=dark] .k .k-golddk{fill:var(--x-gold-lt)}
+
+/* sales and guest forms (22 Dec): the section starts closer to the menu bar, so more of the side panel fits on screen */
+@media (min-width:1000px){.fp.xf3{padding-top:120px!important}}
+
+/* 22 Dec: Call and WhatsApp look the same (both gold); the phone number keeps the button's text colour */
+.xf3-side .xf-urgent a.xf-call,html[data-theme=dark] .xf3-side .xf-urgent a.xf-call{background:var(--x-gold-lt);color:#1b0d25!important;box-shadow:none}
+.xf3-side .xf-urgent a.xf-call .xf-num{color:inherit;font-weight:600}
+.xf3-side .xf-urgent a.xf-call:is(:hover,:focus-visible){background:#f0d394}
+/* phones: the moon drifted with the scroll and sat behind headings; it is decoration, so phones go without it */
+@media (max-width:759px){.x-moon,.xj-moon{display:none}}
+/* dark mode: the phone mock-ups keep their light screens, so their bold text keeps the screen's own colours
+   (a general dark-mode rule was turning it near-white on white) */
+html[data-theme=dark] .xh-scr b{color:inherit!important}
+
+/* hub on tablets and phones (22 Dec): just the screens. The MyJurneez label only makes sense with the laptop's
+   branch lines, so below 1100px it is left out and the screens move up into its place. */
+@media (max-width:1099px){
+  .xh-core{display:none}
+  .x-sec .xh .xh-row,.x-sec:has([data-hub]) .xh-row{margin-top:24px}
+}

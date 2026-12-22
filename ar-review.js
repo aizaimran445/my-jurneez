@@ -613,6 +613,18 @@ Object.assign(window.MJ_AR, {
 "★ 4.9 · SAR 480": "★ 4.9 · 480 ر.س",
 "★ 4.8 · SAR 420": "★ 4.8 · 420 ر.س",
 "★ 5.0 · SAR 560": "★ 5.0 · 560 ر.س",
-"Al Malqa Suite, 3 nights": "Al Malqa Suite، 3 ليالٍ"
+"Al Malqa Suite, 3 nights": "Al Malqa Suite، 3 ليالٍ",
+/* sending the forms (19 Dec) */
+"Sending…": "جارٍ الإرسال…",
+"We could not send your message just now. Please try again in a minute, or reach us directly:": "تعذّر إرسال رسالتك الآن. يُرجى المحاولة بعد دقيقة، أو التواصل معنا مباشرة:",
+"You have sent several messages in a short time. Please wait a few minutes, or reach us directly:": "أرسلت عدة رسائل خلال وقت قصير. يُرجى الانتظار بضع دقائق، أو التواصل معنا مباشرة:",
+"Messages you send through the forms on our website reach our team by email through Microsoft 365, the email service we use.": "تصل الرسائل التي ترسلها عبر النماذج في موقعنا إلى فريقنا بالبريد الإلكتروني من خلال Microsoft 365، وهي خدمة البريد التي نستخدمها.",
+/* sales form, several properties (22 Dec) */
+"Your properties": "عقاراتك",
+"Add each area where you have apartments or a building.": "أضف كل منطقة لديك فيها شقق أو مبنى.",
+"Location": "الموقع",
+"Apartments in this area": "الشقق في هذه المنطقة",
+"Remove this location": "إزالة هذا الموقع",
+"Remove location": "إزالة الموقع",
+"Add another location": "إضافة موقع آخر"
 });
-
