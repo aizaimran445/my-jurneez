@@ -72,6 +72,41 @@
 
   /* ---------- form page ---------- */
   var form = $('form[data-mj-form]'); if (!form) { MJ.enhanceSelects(); return; }
+  /* ---------- several properties (22 Dec): one row per area, each with its own number of apartments ----------
+     The first row is copied as a clean template before the dropdowns are enhanced; up to 10 rows. */
+  var locs = $('[data-locs]', form), locTpl = '', locN = 1, LOC_MAX = 10;
+  if (locs) {
+    var locList = $('.ct-loc-list', locs), addBtn = $('.ct-loc-add', locs);
+    locTpl = $('[data-loc]', locs).outerHTML;
+    var renumber = function () {
+      var rows = $$('[data-loc]', locList), many = rows.length > 1;
+      rows.forEach(function (li, i) {
+        li.classList.toggle('is-many', many);
+        $('[data-n]', li).textContent = i + 1;
+        li.setAttribute('aria-label', t('Location') + ' ' + (i + 1));
+        var rm = $('.ct-loc-rm', li); rm.hidden = !many; rm.setAttribute('aria-label', t('Remove location') + ' ' + (i + 1));
+      });
+      addBtn.hidden = rows.length >= LOC_MAX;
+    };
+    var wireRow = function (li) {
+      $('.ct-loc-rm', li).addEventListener('click', function () {
+        var rows = $$('[data-loc]', locList), i = rows.indexOf(li);
+        li.parentNode.removeChild(li); renumber();
+        var left = $$('[data-loc]', locList), next = left[Math.min(i, left.length - 1)];
+        if (next) $('input', next).focus();
+        if (tried) check();
+      });
+    };
+    addBtn.addEventListener('click', function () {
+      locN++;
+      var html = locTpl.replace(/(f|e)-(district|units)-1/g, function (m, a, b) { return a + '-' + b + '-' + locN; });
+      var box = document.createElement('div'); box.innerHTML = html;
+      var li = box.firstElementChild; locList.appendChild(li);
+      MJ.enhanceSelects(li); wireRow(li); renumber();
+      $('input', li).focus();
+    });
+    wireRow($('[data-loc]', locList)); renumber();
+  }
   MJ.enhanceSelects(form);
   var tried = false;
   var alertIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
@@ -111,7 +146,7 @@
       var target = inp && inp._mjButton ? inp._mjButton : (k === 'privacy' ? box.querySelector('input') : inp);
       if (target) target.setAttribute('aria-invalid', !!bad);
       var er = box.querySelector('.ct-err'); if (er) er.innerHTML = bad ? alertIc + '<span>' + t(bad) + '</span>' : '';
-      if (bad) e[k] = target;
+      if (bad && !e[k]) e[k] = target;
     });
     return e;
   }
@@ -131,12 +166,13 @@
     $('[data-yes]', dlg).focus();
   }
   function closeConfirm() { dlg.classList.remove('open'); document.body.style.overflow = ''; setTimeout(function () { dlg.hidden = true; }, 200); if (lastFocus) lastFocus.focus(); }
-  $$('[data-no]', dlg).forEach(function (b) { b.addEventListener('click', closeConfirm); });
+  $$('[data-no]', dlg).forEach(function (b) { b.addEventListener('click', function () { if (!busy) closeConfirm(); }); });
   dlg.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { e.preventDefault(); closeConfirm(); }
+    if (e.key === 'Escape') { if (busy) return; e.preventDefault(); closeConfirm(); }
     if (e.key === 'Tab') { var f = $$('button', $('.cf-box', dlg)); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
   });
   $('[data-yes]', dlg).addEventListener('click', function () { closeConfirm(); sent(); });
+  var busy = false; /* the email backend (sending, 19 Dec) is not live yet */
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); tried = true;
@@ -146,7 +182,7 @@
   });
 
   /* thank-you screen, then back to the homepage */
-  function sent() {
+  function sent(practice) {
     var main = $('#main'), secs = 12;
     main.innerHTML =
       '<section class="fp-thanks" data-tone="a"><div class="wrap"><div class="fp-thanks-in" role="status" tabindex="-1">' +
@@ -155,6 +191,7 @@
         '<p class="lead">' + t('Our team will be in touch soon.') + '</p>' +
         '<a class="btn btn-primary btn-big" href="/">' + t('Back to the homepage') + '</a>' +
         '<p class="fp-count" aria-live="off">' + t('Taking you back to the homepage in') + ' <b data-s>' + secs + '</b> ' + t('seconds.') + '</p>' +
+        (practice ? '<p class="fp-practice">Practice mode: this enquiry was checked but not emailed. Emails start once the Microsoft 365 settings are added in Vercel.</p>' : '') +
       '</div></div></section>';
     var box = $('.fp-thanks-in'); box.focus();
     window.scrollTo(0, 0);

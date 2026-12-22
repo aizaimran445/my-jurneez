@@ -54,10 +54,22 @@
               </select>
               <input class="input" id="f-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5X XXX XXXX" aria-required="true" aria-describedby="e-phone">
             </div><p class="ct-err" id="e-phone"></p></div>
-          <div class="ct-f" data-f="district"><label for="f-district">District <span class="star" aria-hidden="true">*</span></label><input class="input" id="f-district" autocomplete="address-level2" placeholder="e.g. Al Malqa" aria-required="true" aria-describedby="e-district"><p class="ct-err" id="e-district"></p></div>
         </div>
-        <div class="ct-f ct-units" data-f="units"><label for="f-units">Number of apartments <span class="star" aria-hidden="true">*</span></label>
-          <select class="input" id="f-units" aria-required="true" aria-describedby="e-units"><option value="">Choose one</option><option value="1">1 apartment</option><option value="2-5">2 to 5 apartments</option><option value="6-20">6 to 20 apartments</option><option value="20+">More than 20 apartments</option><option value="building">A whole building</option></select><p class="ct-err" id="e-units"></p></div>
+        <fieldset class="ct-locs" data-locs>
+          <legend>Your properties <span class="star" aria-hidden="true">*</span></legend>
+          <p class="ct-hint">Add each area where you have apartments or a building.</p>
+          <ul class="ct-loc-list" role="list">
+            <li class="ct-loc" data-loc>
+              <p class="ct-loc-n" aria-hidden="true">Location <span data-n>1</span></p>
+              <div class="ct-loc-row">
+                <div class="ct-f" data-f="district"><label for="f-district-1">District</label><input class="input" id="f-district-1" autocomplete="off" placeholder="e.g. Al Malqa" aria-required="true" aria-describedby="e-district-1"><p class="ct-err" id="e-district-1"></p></div>
+                <div class="ct-f" data-f="units"><label for="f-units-1">Apartments in this area</label><select class="input" id="f-units-1" aria-required="true" aria-describedby="e-units-1"><option value="">Choose one</option><option value="1">1 apartment</option><option value="2-5">2 to 5 apartments</option><option value="6-20">6 to 20 apartments</option><option value="20+">More than 20 apartments</option><option value="building">A whole building</option></select><p class="ct-err" id="e-units-1"></p></div>
+                <button class="ct-loc-rm" type="button" aria-label="Remove this location" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              </div>
+            </li>
+          </ul>
+          <button class="ct-loc-add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add another location</span></button>
+        </fieldset>
         <div class="ct-f" data-f="msg"><label for="f-msg">What would you like to discuss? <span class="star" aria-hidden="true">*</span></label><textarea class="input" id="f-msg" rows="5" placeholder="e.g. I have a new building in Hittin, ready in March, and want to know what it could earn." aria-required="true" aria-describedby="e-msg"></textarea><p class="ct-err" id="e-msg"></p></div>
         <div class="ct-f fp-check" data-f="privacy"><label class="fp-cb"><input type="checkbox" id="f-privacy" aria-required="true" aria-describedby="e-privacy"><span class="fp-box" aria-hidden="true"></span><span>I have reviewed MyJurneez's <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label><p class="ct-err" id="e-privacy"></p></div>
         <button class="btn btn-primary btn-big" type="submit">Submit</button>
